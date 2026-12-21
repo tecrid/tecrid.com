@@ -40,7 +40,7 @@ export default async function ParticipantsPage() {
             <div className="atlas-participant-card-actions"><a href={`/participants/${encodeURIComponent(organization.issuerCode)}`}>View TECRID profile →</a>{profile.website ? <a href={profile.website} target="_blank" rel="noreferrer">Website ↗</a> : null}</div>
           </article>)}
         </div>
-        <aside className="atlas-participants-note"><strong>What the directory proves</strong><p>It proves that the named organization has an identified role and a declared participation status in TECRID. It does not prove that every report, product, laboratory method, or certification decision associated with that organization has been verified.</p></aside>
+        <aside className="atlas-participants-note"><strong>What the directory proves</strong><p>It proves that the named organization has an identified role and a declared participation status in TECRID. It does not prove that every report, product, laboratory method, or certification decision associated with that organization has been verified. Listed certification programs such as Heavy Metal Tested &amp; Certified (HMTc) are voluntary, fee-licensed programs governed by their published standards, edition versions, numeric limits, and tested lot scope.</p></aside>
       </section>
 
     </PublicPage>
