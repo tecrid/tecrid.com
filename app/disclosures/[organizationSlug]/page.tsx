@@ -2,6 +2,7 @@ import { PublicPage, PageHero } from "../../blue-atlas/public-page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublicDisclosurePortfolio } from "../../../lib/disclosures";
+import { PageStructuredData } from "../../structured-data";
 
 export const dynamic = "force-dynamic";
 type PageProps = { params: Promise<{ organizationSlug: string }> };
@@ -23,7 +24,16 @@ export default async function DisclosurePortfolioPage({ params }: PageProps) {
   if (!portfolio) notFound();
   return (
     <PublicPage className="atlas-public-disclosure-page">
-
+      <PageStructuredData page={{
+        path: `/disclosures/${encodeURIComponent(portfolio.organization.slug)}`,
+        name: portfolio.organization.name,
+        description: `Public production-aggregate analytical disclosures published by ${portfolio.organization.name}.`,
+        type: "CollectionPage",
+        crumbs: [
+          { name: "Home", path: "/" },
+          { name: portfolio.organization.name, path: `/disclosures/${encodeURIComponent(portfolio.organization.slug)}` },
+        ],
+      }} />
       <PageHero className="atlas-record-page-hero atlas-disclosure-portfolio-hero">
         <div><p className="atlas-kicker">Public analytical disclosures</p><h1>{portfolio.organization.name}</h1><p>Production-aggregate records published by the brand and structured for people and procurement systems.</p></div>
         <span className="atlas-public-unverified"><i /> Brand disclosure portfolio</span>

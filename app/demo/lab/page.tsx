@@ -2,6 +2,7 @@ import { publicCopy } from "../../blue-atlas/copy";
 import { PublicPage, PageHero } from "../../blue-atlas/public-page";
 import type { Metadata } from "next";
 import { demoLaboratory } from "../../../lib/demo-records";
+import { PageStructuredData } from "../../structured-data";
 
 export const metadata: Metadata = {
   title: "Fictional demonstration laboratory, TECRID",
@@ -14,7 +15,17 @@ export const metadata: Metadata = {
 export default function DemoLaboratoryPage() {
   return (
     <PublicPage className="atlas-demo-lab-page">
-
+      <PageStructuredData page={{
+        path: "/demo/lab",
+        name: demoLaboratory.name,
+        description: "A non-registered fictional laboratory profile used only to demonstrate the TECRID interface.",
+        type: "WebPage",
+        crumbs: [
+          { name: "Home", path: "/" },
+          { name: "Demonstration library", path: "/demo" },
+          { name: demoLaboratory.name, path: "/demo/lab" },
+        ],
+      }} />
       <PageHero className="atlas-record-page-hero atlas-issuer-record-hero">
         <div><p className="atlas-kicker">Fictional laboratory demonstration</p><h1>{demoLaboratory.name}</h1><p>Demo code {demoLaboratory.code}</p></div>
         <span className="atlas-public-unverified"><i /> Not a verified laboratory</span>

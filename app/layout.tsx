@@ -17,6 +17,7 @@ import "./blue-atlas/results.css";
 import "./blue-atlas/remaining.css";
 import { NotificationProvider } from "./notification-center";
 import { MobileNavigation } from "./mobile-navigation";
+import { StaticPublicStructuredData } from "./structured-data";
 import {
   ICS_ORGANIZATION_ID,
   TECRID_SERVICE_ID,
@@ -127,6 +128,7 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteIdentity).replaceAll("<", "\\u003c") }} />
+        <StaticPublicStructuredData />
         <RoleProvider initialRole={role} signedIn={!!user} hasWorkspace={!!membership}><NotificationProvider>{children}<MobileNavigation /></NotificationProvider></RoleProvider>
       </body>
     </html>

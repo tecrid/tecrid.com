@@ -1,5 +1,6 @@
 import { PublicPage, PageHero } from "../../blue-atlas/public-page";
 import type { Metadata } from "next";
+import { PageStructuredData } from "../../structured-data";
 
 export const metadata: Metadata = {
   title: "Disclosure operations demonstration, TECRID",
@@ -18,7 +19,17 @@ const outputs = [
 export default function DisclosureOperationsDemoPage() {
   return (
     <PublicPage className="atlas-disclosure-demo-page">
-
+      <PageStructuredData page={{
+        path: "/demo/disclosure-operations",
+        name: "Disclosure operations demonstration, TECRID",
+        description: "A fictional end-to-end demonstration of production-aggregate validation and disclosure reuse.",
+        type: "WebPage",
+        crumbs: [
+          { name: "Home", path: "/" },
+          { name: "Demonstration library", path: "/demo" },
+          { name: "Disclosure operations demonstration", path: "/demo/disclosure-operations" },
+        ],
+      }} />
       <PageHero className="atlas-disclosure-demo-hero">
         <p className="atlas-kicker">Fictional operations demonstration</p>
         <h1>One laboratory file.<br />Five reusable surfaces.</h1>

@@ -2,12 +2,23 @@ import { publicCopy } from "../blue-atlas/copy";
 import { PublicPage, PageHero } from "../blue-atlas/public-page";
 import type { DemoRecord } from "../../lib/demo-records";
 import { demoLaboratory } from "../../lib/demo-records";
+import { PageStructuredData } from "../structured-data";
 
 export function DemoRecordPage({ record }: { record: DemoRecord }) {
   const resolverSample = record.slug === "heavy-metals";
   return (
     <PublicPage className="atlas-public-record-page atlas-demo-record-page">
-
+      <PageStructuredData page={{
+        path: `/demo/${record.slug}`,
+        name: record.demoId,
+        description: "Invented interface examples, not public Test Evidence Credential records.",
+        type: "WebPage",
+        crumbs: [
+          { name: "Home", path: "/" },
+          { name: "Demonstration library", path: "/demo" },
+          { name: record.demoId, path: `/demo/${record.slug}` },
+        ],
+      }} />
       <PageHero className="atlas-record-page-hero">
         <div><p className="atlas-kicker">{resolverSample ? "Source dataset · reserved resolver sample" : "Demonstration finding · not a production Test Evidence Credential"}</p><h1>{record.demoId}</h1><p>Invented data · fictional issuer · no production authority</p></div>
         <span className="atlas-public-unverified"><i /> Demonstration only</span>

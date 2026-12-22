@@ -336,6 +336,15 @@ test("defines TECRID for people, search engines, and AI answer systems", async (
   assert.match(term.description, /^A TECRID is a free digital receipt for a lab test result/);
   assert.match(robots, /Sitemap: https:\/\/tecrid\.com\/sitemap\.xml/);
   assert.match(robots, /Disallow: \/dashboard\//);
+  for (const bot of ["OAI-SearchBot", "PerplexityBot", "Claude-SearchBot"]) {
+    assert.match(robots, new RegExp(`User-Agent: ${bot}`));
+  }
+  const standardDom = new JSDOM(await (await render("/standard")).text());
+  const standardNodes = [...standardDom.window.document.querySelectorAll('script[type="application/ld+json"]')]
+    .map(script => JSON.parse(script.textContent))
+    .flatMap(data => data["@graph"] || [data]);
+  assert.ok(standardNodes.some(node => node["@type"] === "BreadcrumbList"), "/standard is missing BreadcrumbList JSON-LD");
+  standardDom.window.close();
   assert.match(sitemap, /https:\/\/tecrid\.com\/what-is-a-tecrid/);
   assert.match(sitemap, /https:\/\/tecrid\.com\/badge/);
   assert.doesNotMatch(sitemap, /\/sandbox|\/demo\//);
@@ -969,6 +978,14 @@ test("publishes the exact earlier-attempts article with discovery and search met
   assert.equal(article.author.name, "Institute of Contaminant Standards");
   assert.equal(article.author["@type"], "Organization");
   assert.equal(article.mainEntityOfPage, `https://tecrid.com${path}`);
+  assert.ok(doc.title.length <= 60, `learn title is ${doc.title.length} chars`);
+  assert.ok((doc.querySelector('meta[name="description"]')?.getAttribute("content") || "").length <= 155);
+  assert.doesNotMatch(doc.title, /[\u2013\u2014]/);
+  assert.doesNotMatch(doc.querySelector('meta[name="description"]')?.getAttribute("content") || "", /[\u2013\u2014]/);
+  const learnGraph = [...doc.querySelectorAll('script[type="application/ld+json"]')].map(script => JSON.parse(script.textContent));
+  const learnNodes = learnGraph.flatMap(data => data["@graph"] || [data]);
+  assert.ok(learnNodes.some(node => node["@type"] === "BreadcrumbList"), "learn article is missing BreadcrumbList JSON-LD");
+  assert.ok(learnNodes.some(node => node["@type"] === "WebPage"), "learn article is missing WebPage JSON-LD");
   dom.window.close();
   for (const entry of ["/", "/what-is-a-tecrid"]) {
     const entryDom = new JSDOM(await (await render(entry)).text());

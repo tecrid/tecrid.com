@@ -2,6 +2,7 @@ import { PublicPage, PageHero } from "../../blue-atlas/public-page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublicParticipant } from "../../../lib/sharing";
+import { PageStructuredData } from "../../structured-data";
 
 export const dynamic = "force-dynamic";
 type PageProps = { params: Promise<{ issuerCode: string }> };
@@ -36,7 +37,17 @@ export default async function ParticipantProfilePage({ params }: PageProps) {
   };
   return (
     <PublicPage className="atlas-participant-profile-page">
-
+      <PageStructuredData page={{
+        path: `/participants/${organization.issuerCode}`,
+        name: profile.displayName,
+        description: `${role} participating in TECRID under TECRID code ${organization.issuerCode}.`,
+        type: "WebPage",
+        crumbs: [
+          { name: "Home", path: "/" },
+          { name: "Participants", path: "/participants" },
+          { name: profile.displayName, path: `/participants/${organization.issuerCode}` },
+        ],
+      }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }} />
       <PageHero className="atlas-record-page-hero atlas-participant-profile-hero">
         <div className="atlas-participant-profile-title"><img src="/brand/tecrid-logo.png" width="74" height="74" alt="" /><div><p className="atlas-kicker">{isTest ? "TEST PROFILE · APPROVAL PENDING" : "Public TECRID participant"}</p><h1>{profile.displayName}</h1><p>{role} · Organization code {organization.issuerCode}</p></div></div>
