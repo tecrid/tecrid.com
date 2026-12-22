@@ -24,8 +24,9 @@ describe("P2 public structured data", () => {
     expect(types).toContain("WebPage");
     expect(types).toContain("BreadcrumbList");
     const crumbs = data["@graph"].find((node) => node["@type"] === "BreadcrumbList");
-    expect(crumbs?.itemListElement).toHaveLength(2);
-    expect(crumbs?.itemListElement[0]).toMatchObject({ position: 1, name: "Home", item: "https://tecrid.com/" });
+    const items = crumbs && "itemListElement" in crumbs ? crumbs.itemListElement ?? [] : [];
+    expect(items).toHaveLength(2);
+    expect(items[0]).toMatchObject({ position: 1, name: "Home", item: "https://tecrid.com/" });
   });
 
   it("uses CollectionPage for issuer and participant directories", () => {

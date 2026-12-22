@@ -104,3 +104,5 @@ If you already have a TECRID, look it up at [tecrid.com/verify](https://tecrid.c
 - [RFC 8032, Edwards-Curve Digital Signature Algorithm (EdDSA)](https://www.rfc-editor.org/rfc/rfc8032.html), January 2017
 - NIST, [FIPS 180-4, Secure Hash Standard](https://csrc.nist.gov/pubs/fips/180-4/upd1/final), August 2015
 - Minnesota Office of Cannabis Management, [Cannabis Compliance Connector bulletin on COAs](https://content.govdelivery.com/accounts/MNOCM/bulletins/3c665e0), December 16, 2024
+
+This page is general information, not legal advice.

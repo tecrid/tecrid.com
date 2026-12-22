@@ -1,17 +1,24 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import test from 'node:test';
+import {readFile, readdir} from 'node:fs/promises';
+import test, { after } from 'node:test';
 import {JSDOM} from 'jsdom';
+import {Miniflare} from 'miniflare';
 import worker from '../dist/server/index.js';
 
-const env={DB:null, ASSETS:{fetch:async request=>{
+const mf=new Miniflare({modules:true,script:"export default {fetch(){return new Response('test')}}",compatibilityDate:'2026-05-22',d1Databases:['DB']});
+const env={DB:await mf.getD1Database('DB'), ASSETS:{fetch:async request=>{
  const path=new URL(request.url).pathname;
  if(path!=='/llms.txt')return new Response('Not found',{status:404});
  return new Response(await readFile(new URL('../public/llms.txt',import.meta.url),'utf8'),{headers:{'content-type':'text/plain; charset=utf-8'}});
 }}};
+for(const file of (await readdir(new URL('../drizzle/',import.meta.url))).filter(file=>file.endsWith('.sql')).sort()){
+ for(const sql of (await readFile(new URL('../drizzle/'+file,import.meta.url),'utf8')).split('--> statement-breakpoint').filter(sql=>sql.trim())) await env.DB.prepare(sql).run();
+}
+Object.assign(globalThis.__TECRID_WORKER_TEST_BINDINGS__ ||= {}, { DB: env.DB });
 async function fetchPage(path='/',headers={},method='GET'){
  return worker.fetch(new Request('https://tecrid.com'+path,{method,headers:{accept:'text/html',...headers}}),env,{waitUntil(){},passThroughOnException(){}});
 }
+after(()=>mf.dispose());
 
 test('public guide, robots and existing identity graph describe only linked public pages',async()=>{
  const response=await fetchPage('/llms.txt');assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/^text\/plain/);
