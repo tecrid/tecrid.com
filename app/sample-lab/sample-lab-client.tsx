@@ -31,7 +31,7 @@ export function SampleLabClient({signedIn,signInUrl}:{signedIn:boolean;signInUrl
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="kasandrinos-vle-test-identifiers.json";a.click();URL.revokeObjectURL(url);
  }
  return <>
-  <div className="sample-lab-actions">{signedIn?<button className="button-dark" disabled={pending} onClick={run}>{pending?"Testing…":"Run the eight-report API test"}</button>:<a className="button-dark" href={signInUrl}>Sign in to run the sample lab →</a>}<button className="button-light" onClick={download}>Download VLE test mapping</button></div>
+  <div className="sample-lab-actions">{signedIn?<button className="button-dark" disabled={pending} onClick={run}>{pending?"Testing…":"Run the eight-report API test"}</button>:<a className="button-dark" href={signInUrl}>Sign in to run the sample lab</a>}<button className="button-light" onClick={download}>Download VLE test mapping</button></div>
   <p role="status" aria-live="polite">{message}</p>
   <div className="sample-lab-table"><table><caption>Kasandrinos source reports · integration identifiers</caption><thead><tr><th>Report / sample</th><th>Lot</th><th>Test identifier</th><th>Your API test</th></tr></thead><tbody>{sampleLabReports.map(report=><tr key={report.testIdentifier}><td><strong>{report.reportNumber}</strong><br/>{report.sampleName}<br/><small>Tested {report.testedAt}</small></td><td>{report.lotNumber}</td><td><a href={`/records/${encodeURIComponent(report.testIdentifier)}`}>{report.testIdentifier}</a><br/><small>TEST · confirmation pending</small></td><td>{proofs[report.testIdentifier]?"Sample signature verified":"Ready to test"}</td></tr>)}</tbody></table></div>
  </>;

@@ -55,7 +55,7 @@ export function ApiKeyPanel({ keys }: { keys: KeySummary[] }) {
     <section className="dashboard-panel api-panel" id="api-keys">
         <div className="panel-heading">
         <div><p className="section-kicker">API access</p><h2>API keys</h2></div>
-        <a href="/developers">Read API docs ↗</a>
+        <a href="/developers">Read API docs</a>
       </div>
       <p className="panel-copy">Keys authenticate your LIMS or reporting workflow. They are displayed once and stored as a one-way hash.</p>
       {newKey ? (

@@ -22,7 +22,7 @@ export default async function VerificationReceiptPage({ params }: RouteContext) 
           <div><dt>Lookup type</dt><dd>{receipt.lookupType.replaceAll("_", " ")}</dd></div>
           <div><dt>Lookup value</dt><dd><code>{receipt.lookupValue}</code></dd></div>
           <div><dt>Outcome</dt><dd>{receipt.outcome.replaceAll("_", " ")}</dd></div>
-          <div><dt>Credential</dt><dd>{receipt.credentialIdentifier ? <a href={`/records/${encodeURIComponent(receipt.credentialIdentifier)}`}>{receipt.credentialIdentifier} ↗</a> : "No public match"}</dd></div>
+          <div><dt>Credential</dt><dd>{receipt.credentialIdentifier ? <a href={`/records/${encodeURIComponent(receipt.credentialIdentifier)}`}>{receipt.credentialIdentifier}</a> : "No public match"}</dd></div>
           <div><dt>Record fingerprint</dt><dd><code>{receipt.recordFingerprint || "Not available"}</code></dd></div>
           <div><dt>Receipt fingerprint</dt><dd><code>{receipt.receiptFingerprint}</code></dd></div>
         </dl>

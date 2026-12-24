@@ -30,14 +30,13 @@ export default async function DisclosurePortfolioPage({ params }: PageProps) {
       </PageHero>
       <section className="atlas-disclosure-portfolio-shell">
         <div className="atlas-disclosure-public-boundary"><strong>Read the authority label on every record.</strong><p>A brand disclosure preserves what the brand reports from a laboratory document. It becomes laboratory-confirmed only when the laboratory verifies it; a TECRID exists only when a qualified issuer signs the credential.</p></div>
-        <div className="atlas-disclosure-feed-actions"><span>Reuse this portfolio without re-entering it</span><a href={`/api/public/disclosures/${portfolio.organization.slug}`}>JSON feed ↗</a><a href={`/api/public/disclosures/${portfolio.organization.slug}?format=csv`}>Regulator-ready CSV ↓</a></div>
+        <div className="atlas-disclosure-feed-actions"><span>Reuse this portfolio without re-entering it</span><a href={`/api/public/disclosures/${portfolio.organization.slug}`}>JSON feed</a><a href={`/api/public/disclosures/${portfolio.organization.slug}?format=csv`}>Regulator-ready CSV</a></div>
         <div className="atlas-disclosure-public-list">
           {portfolio.batches.length ? portfolio.batches.map(({ batch, product }) => (
             <a href={`/disclosures/${portfolio.organization.slug}/${batch.id}`} key={batch.id}>
               <span className="atlas-record-status atlas-record-published">published</span>
               <div><strong>{product.name}</strong><code>{product.sku} · {batch.batchCode}</code></div>
               <div><span>{batch.productionDate}</span><small>{batch.labConfirmed ? "Laboratory confirmed" : "Laboratory confirmation pending"}</small></div>
-              <i>→</i>
             </a>
           )) : <div className="atlas-empty-state"><strong>No public disclosures.</strong><p>This portfolio contains no published production aggregates.</p></div>}
         </div>

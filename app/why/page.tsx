@@ -72,7 +72,7 @@ export default function WhyTec() {
           <p>
             An unverifiable COA makes every recipient start again. Counsel and retailers spend time reconciling folders of PDFs, matching lots, chasing the issuing laboratory, and locating corrections. Replace that PDF trust and discovery friction with checkable, issuer-signed evidence whose source, integrity, and current status can be verified.
           </p>
-          <div className="atlas-sell-hero-actions"><a href="https://vle.exchange/for-suppliers">Explore VLE QUALIFIED ↗</a><a href="https://heavymetalcertified.com/apply">Apply for HMTc certification ↗</a></div>
+          <div className="atlas-sell-hero-actions"><a href="https://vle.exchange/for-suppliers">Explore VLE QUALIFIED</a><a href="https://heavymetalcertified.com/apply">Apply for HMTc certification</a></div>
         </div>
         <aside className="atlas-problem-statement">
           <span>The infrastructure gap</span>
@@ -94,7 +94,7 @@ export default function WhyTec() {
 
       <section className="atlas-lab-value-sell" aria-labelledby="lab-value-sell-title">
         <div><p className="atlas-kicker">For the issuing laboratory</p><h2 id="lab-value-sell-title">Issue once. Fewer phone calls.<br />More sealed volume.</h2></div>
-        <div><p>Every “did you issue this?” call puts your team back on a report it already finished. Issue a signed record once, let authorized recipients check it, and keep corrections attached to the same identifier.</p><p>VLE connects laboratory evidence to sealed samples and recorded custody. As buyers request TECRID-linked evidence, your laboratory gains a path to more testing of independently sealed samples. Pilots must establish the actual time saved and volume gained.</p><a href="/for-laboratories">See the laboratory path →</a></div>
+        <div><p>Every “did you issue this?” call puts your team back on a report it already finished. Issue a signed record once, let authorized recipients check it, and keep corrections attached to the same identifier.</p><p>VLE connects laboratory evidence to sealed samples and recorded custody. As buyers request TECRID-linked evidence, your laboratory gains a path to more testing of independently sealed samples. Pilots must establish the actual time saved and volume gained.</p><a href="/for-laboratories">See the laboratory path</a></div>
       </section>
 
       <section className="atlas-evidence-section" id="evidence" aria-labelledby="evidence-title">
@@ -114,7 +114,6 @@ export default function WhyTec() {
                 <strong>{source.title}</strong>
                 <p>{source.detail}</p>
               </span>
-              <span className="atlas-source-arrow" aria-hidden="true">↗</span>
             </a>
           ))}
         </div>
@@ -202,7 +201,7 @@ export default function WhyTec() {
           <p className="atlas-kicker">The opportunity</p>
           <h2>Make evidence portable before making it powerful.</h2>
         </div>
-        <a href="/join">Join TECRID <span aria-hidden="true">↗</span></a>
+        <a href="/join">Join TECRID</a>
       </section>
 
 

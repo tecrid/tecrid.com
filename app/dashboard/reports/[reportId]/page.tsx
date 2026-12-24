@@ -40,7 +40,7 @@ export default async function LegacyReportPage({ params }: PageProps) {
         <div className="document-proof-panel">
           <div><span>Private source document</span><strong>{report.sourceFilename}</strong><small>{(report.sourceSize / 1024).toFixed(1)} KB · never publicly rehosted by default</small></div>
           <div><span>Immutable source fingerprint</span><code>sha256:{report.sourceSha256}</code><small>Calculated from the uploaded bytes before the intake record was written</small></div>
-          <a href={`/api/legacy-reports/${encodeURIComponent(report.id)}/document`} target="_blank" rel="noreferrer">Open authorized PDF ↗</a>
+          <a href={`/api/legacy-reports/${encodeURIComponent(report.id)}/document`} target="_blank" rel="noreferrer">Open authorized PDF</a>
         </div>
         <div className="report-facts-grid">
           <div><span>Report / test</span><strong>{report.reportNumber || "Not supplied"}</strong></div>
@@ -56,7 +56,7 @@ export default async function LegacyReportPage({ params }: PageProps) {
             <tbody>{results.map((row) => <tr key={row.id}><td><i className="element-badge">{row.symbol || "Not provided"}</i><strong>{row.analyte}</strong></td><td className="result-value">{row.resultText}</td><td>{row.unit}</td><td>{row.loqText || "Not provided"}</td><td>{row.method || report.method || "Not provided"}</td></tr>)}</tbody>
           </table>
         </div>
-        {report.issuedCredentialIdentifier ? <div className="issued-link-panel"><div><span>Issued credential</span><strong>{report.issuedCredentialIdentifier}</strong></div><a className="button-dark" href={`/records/${encodeURIComponent(report.issuedCredentialIdentifier)}`}>Resolve public TECRID →</a></div> : null}
+        {report.issuedCredentialIdentifier ? <div className="issued-link-panel"><div><span>Issued credential</span><strong>{report.issuedCredentialIdentifier}</strong></div><a className="button-dark" href={`/records/${encodeURIComponent(report.issuedCredentialIdentifier)}`}>Resolve public TECRID</a></div> : null}
         {["awaiting_lab_claim", "needs_submitter_correction"].includes(report.status) && bundle.membership?.organization.id === report.submittingOrganizationId ? (
           <TranscriptionCorrectionForm
             report={{

@@ -29,7 +29,7 @@ export default function DemoLaboratoryPage() {
           <div><dt>Illustrative scope</dt><dd>{demoLaboratory.scope}</dd></div>
           <div><dt>Public issuer page</dt><dd>None, demonstration pages are excluded</dd></div>
         </dl>
-        <a className="atlas-evidence-link" href="/demo">Return to demonstration library <span>↗</span></a>
+        <a className="atlas-evidence-link" href="/demo">Return to demonstration library</a>
       </section>
 
     </PublicPage>

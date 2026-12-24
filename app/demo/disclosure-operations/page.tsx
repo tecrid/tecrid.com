@@ -65,7 +65,7 @@ export default function DisclosureOperationsDemoPage() {
           <p className="atlas-measurement-boundary">This is workflow math, not a claimed customer result. A pilot should measure preparation time, corrections, publication latency, support contacts, and retailer re-entry before TECRID makes a quantified savings claim.</p>
         </section>
 
-        <section className="atlas-disclosure-demo-cta"><div><p className="atlas-kicker">Run the real workflow</p><h2>Import your own CSV inside an authenticated organization workspace.</h2><p>Start with the fictional sample. Valid rows persist in D1, exceptions remain attached to their source import, and public brand records stay distinct from laboratory-issued TECRIDs.</p></div><a className="atlas-button" href="/dashboard/disclosures">Open operator workspace →</a></section>
+        <section className="atlas-disclosure-demo-cta"><div><p className="atlas-kicker">Run the real workflow</p><h2>Import your own CSV inside an authenticated organization workspace.</h2><p>Start with the fictional sample. Valid rows persist in D1, exceptions remain attached to their source import, and public brand records stay distinct from laboratory-issued TECRIDs.</p></div><a className="atlas-button" href="/dashboard/disclosures">Open operator workspace</a></section>
       </section>
 
     </PublicPage>

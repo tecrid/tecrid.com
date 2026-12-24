@@ -17,7 +17,7 @@ export function DemoRecordPage({ record }: { record: DemoRecord }) {
         <div className="atlas-record-integrity-bar"><span>{resolverSample ? "Bound to the reserved sample record; no issuer signature asserted" : "No record fingerprint or issuer signature asserted"}</span><span>Status: fictional</span></div>
         <div className="atlas-public-record-summary">
           <article><span>Sample</span><strong>{publicCopy(record.sample)}</strong><small>{record.lot}</small></article>
-          <article><span>Example laboratory</span><strong><a href="/demo/lab">{demoLaboratory.name} ↗</a></strong><small>{demoLaboratory.status}</small></article>
+          <article><span>Example laboratory</span><strong><a href="/demo/lab">{demoLaboratory.name}</a></strong><small>{demoLaboratory.status}</small></article>
           <article><span>Method</span><strong>{publicCopy(record.method)}</strong><small>{record.matrix}</small></article>
         </div>
         {record.declaration ? <div className="atlas-demo-evidence-chain"><div><span>Supplier representation</span><strong>{record.declaration}</strong></div><div><span>Illustrative custody</span><strong>{record.custody}</strong></div></div> : null}
@@ -34,7 +34,7 @@ export function DemoRecordPage({ record }: { record: DemoRecord }) {
             ))}</tbody>
           </table>
         </div>
-        {record.source ? <div className="atlas-demo-source"><span>Real-world reference for the demonstration pattern</span><a href={record.source.href} target="_blank" rel="noreferrer">{record.source.label} ↗</a><p>{record.source.detail}</p></div> : null}
+        {record.source ? <div className="atlas-demo-source"><span>Real-world reference for the demonstration pattern</span><a href={record.source.href} target="_blank" rel="noreferrer">{record.source.label}</a><p>{record.source.detail}</p></div> : null}
       </section>
 
       <section className="atlas-record-boundary">

@@ -24,14 +24,14 @@ export default function DemoLibraryPage() {
 
       <section className="atlas-demo-hub">
         <div className="atlas-demo-warning"><strong>Demonstration boundary</strong><p>The heavy-metals example resolves only inside TECRID’s reserved DEMO namespace. Neither example has production authority, appears as a verified issuer record, or makes a claim about any real product, supplier, laboratory, or brand.</p></div>
-        <div className="atlas-demo-sandbox-callout"><div><p className="atlas-kicker">Want to operate the workflow?</p><h2>Switch roles inside the interactive sandbox.</h2><p>Move one fictional report from brand intake through laboratory confirmation and into a retailer evidence gate.</p></div><a className="atlas-button" href="/sandbox">Launch sandbox →</a></div>
-        <div className="atlas-demo-sandbox-callout atlas-disclosure-demo-callout"><div><p className="atlas-kicker">For monthly disclosure operations</p><h2>Watch one source file become five reusable surfaces.</h2><p>A fictional regulated-brand workflow shows 12 production aggregates, 11 ready rows, one blocked exception, and the publication boundary between brand disclosure and TECRID.</p></div><a className="atlas-button" href="/demo/disclosure-operations">Open workflow demo →</a></div>
-        <div className="atlas-section-title-row"><div><p className="atlas-kicker">Fictional issuer</p><h2>{demoLaboratory.name}</h2></div><a href="/demo/lab">Inspect lab profile ↗</a></div>
+        <div className="atlas-demo-sandbox-callout"><div><p className="atlas-kicker">Want to operate the workflow?</p><h2>Switch roles inside the interactive sandbox.</h2><p>Move one fictional report from brand intake through laboratory confirmation and into a retailer evidence gate.</p></div><a className="atlas-button" href="/sandbox">Launch sandbox</a></div>
+        <div className="atlas-demo-sandbox-callout atlas-disclosure-demo-callout"><div><p className="atlas-kicker">For monthly disclosure operations</p><h2>Watch one source file become five reusable surfaces.</h2><p>A fictional regulated-brand workflow shows 12 production aggregates, 11 ready rows, one blocked exception, and the publication boundary between brand disclosure and TECRID.</p></div><a className="atlas-button" href="/demo/disclosure-operations">Open workflow demo</a></div>
+        <div className="atlas-section-title-row"><div><p className="atlas-kicker">Fictional issuer</p><h2>{demoLaboratory.name}</h2></div><a href="/demo/lab">Inspect lab profile</a></div>
         <div className="atlas-demo-lab-strip"><span>{demoLaboratory.code}</span><strong>{demoLaboratory.status}</strong><small>{demoLaboratory.scope}</small></div>
         <div className="atlas-section-title-row atlas-demo-record-heading"><div><p className="atlas-kicker">Invented records</p><h2>Two complete examples</h2></div></div>
         <div className="atlas-demo-grid">{demoRecords.map((record) => (
           <a className="atlas-demo-card" href={`/demo/${record.slug}`} key={record.slug}>
-            <span>Demonstration only</span><h3>{record.title}</h3><p>{publicCopy(record.sample)}</p><code>{record.demoId}</code><strong>Open example ↗</strong>
+            <span>Demonstration only</span><h3>{record.title}</h3><p>{publicCopy(record.sample)}</p><code>{record.demoId}</code><strong>Open example</strong>
           </a>
         ))}</div>
       </section>

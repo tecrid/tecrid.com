@@ -209,13 +209,13 @@ export function SandboxClient({ viewer, signInHref, signOutHref, initialRole = "
             <small>Signed in as</small>
             <strong>{viewer.displayName}</strong>
             <p>{viewer.email}<br />Your stage and sandbox keys are saved. Fictional organizations remain isolated from the live TECRID service.</p>
-            <a href="/dashboard">Open real workspace →</a><a href={signOutHref}>Sign out</a>
+            <a href="/dashboard">Open real workspace</a><a href={signOutHref}>Sign out</a>
           </div>
         ) : (
           <div className="sandbox-aside-note">
             <strong>Public preview</strong>
             <p>All organizations, findings, signatures, and identifiers here are invented. Sign in to save your own state and create sandbox API keys.</p>
-            <a href={signInHref}>Create my sandbox →</a>
+            <a href={signInHref}>Create my sandbox</a>
           </div>
         )}
       </aside>
@@ -290,9 +290,9 @@ function PortalWelcome({ role, stage, viewer, setSection }: { role: Role; stage:
         <p>{viewer ? "Your identity owns the sandbox, while the five organizations remain fictional roles you can safely simulate." : "The public preview is temporary. Sign in to preserve progress and issue revocable sandbox API keys under your own identity."}</p>
       </div>
       <div className="sandbox-portal-shortcuts">
-        <button type="button" onClick={() => setSection("evidence")}><span>Continue workflow</span><strong>{stageTitle[stage]}</strong><i>Open evidence →</i></button>
-        <button type="button" onClick={() => setSection("integrations")}><span>Developer access</span><strong>API & integrations</strong><i>{viewer ? "Manage sandbox keys →" : "See sign-in boundary →"}</i></button>
-        <button type="button" onClick={() => setSection("settings")}><span>{role} account</span><strong>Organization settings</strong><i>Inspect account model →</i></button>
+        <button type="button" onClick={() => setSection("evidence")}><span>Continue workflow</span><strong>{stageTitle[stage]}</strong><i>Open evidence</i></button>
+        <button type="button" onClick={() => setSection("integrations")}><span>Developer access</span><strong>API & integrations</strong><i>{viewer ? "Manage sandbox keys" : "See sign-in boundary"}</i></button>
+        <button type="button" onClick={() => setSection("settings")}><span>{role} account</span><strong>Organization settings</strong><i>Inspect account model</i></button>
       </div>
     </section>
   );
@@ -304,9 +304,9 @@ function PortfolioPanel({ role, stage, setSection }: { role: Role; stage: Stage;
     <section className="sandbox-portal-panel">
       <div className="sandbox-portal-panel-head"><div><p className="section-kicker">Evidence portfolio</p><h3>{role === "brand" ? "Atlas Pantry evidence" : `${workspaces.find((item) => item.role === role)?.name} records`}</h3></div><span>{issued ? "1 controlled sample" : "0 issued records"}</span></div>
       {issued ? (
-        <div className="sandbox-portfolio-row"><span className="sandbox-status sandbox-status-issued">Sandbox only</span><div><strong>Refined avocado oil · Lot SI-AVO-260812</strong><code>SBX·NORTHSTAR-26-AVO8F2C1</code></div><small>Current · version 1</small><button type="button" onClick={() => setSection("evidence")}>View record →</button></div>
+        <div className="sandbox-portfolio-row"><span className="sandbox-status sandbox-status-issued">Sandbox only</span><div><strong>Refined avocado oil · Lot SI-AVO-260812</strong><code>SBX·NORTHSTAR-26-AVO8F2C1</code></div><small>Current · version 1</small><button type="button" onClick={() => setSection("evidence")}>View record</button></div>
       ) : (
-        <div className="sandbox-empty-panel"><strong>No issued record yet.</strong><p>The private PDF does not appear here until the fictional laboratory claims, confirms, and signs the structured record.</p><button className="button-dark" type="button" onClick={() => setSection("evidence")}>Continue the issuance workflow →</button></div>
+        <div className="sandbox-empty-panel"><strong>No issued record yet.</strong><p>The private PDF does not appear here until the fictional laboratory claims, confirms, and signs the structured record.</p><button className="button-dark" type="button" onClick={() => setSection("evidence")}>Continue the issuance workflow</button></div>
       )}
     </section>
   );
@@ -320,13 +320,13 @@ function RequestsPanel({ role, stage, certificationRequestStatus, retailerGrantS
         <span className={`sandbox-status sandbox-status-${certificationRequestStatus}`}>{certificationRequestStatus}</span>
         <div><strong>ICS Certification · Heavy Metal Tested &amp; Certified</strong><p>Requests lead, cadmium, arsenic, and mercury for SKU AP-AVO-SEA-05, including future laboratory-issued TECRIDs.</p></div>
         <small>{role === "brand" ? "Atlas controls this decision" : "Recipient-specific request"}</small>
-        {role === "brand" && certificationRequestStatus === "pending" ? <button type="button" disabled={pending} onClick={() => routeEvidence("approve_certifier")}>Approve four analytes →</button> : <button type="button" onClick={() => setSection("evidence")}>Open →</button>}
+        {role === "brand" && certificationRequestStatus === "pending" ? <button type="button" disabled={pending} onClick={() => routeEvidence("approve_certifier")}>Approve four analytes</button> : <button type="button" onClick={() => setSection("evidence")}>Open</button>}
       </div>
       <div className="sandbox-request-row">
         <span className={`sandbox-status sandbox-status-${retailerGrantStatus}`}>{retailerGrantStatus.replaceAll("_", " ")}</span>
         <div><strong>Market Square · Procurement monitoring</strong><p>Retailer access is independent from certification access. Atlas may grant, withhold, or revoke it without changing the ICS grant.</p></div>
         <small>{stage === "issued" ? "TECRID exists" : "Awaiting issuance"}</small>
-        {role === "brand" && ["not_granted", "revoked"].includes(retailerGrantStatus) ? <button type="button" disabled={pending} onClick={() => routeEvidence("grant_retailer")}>Grant retailer access →</button> : role === "brand" && retailerGrantStatus === "granted" ? <button type="button" disabled={pending} onClick={() => routeEvidence("revoke_retailer")}>Revoke future access</button> : <button type="button" onClick={() => setSection("evidence")}>Open →</button>}
+        {role === "brand" && ["not_granted", "revoked"].includes(retailerGrantStatus) ? <button type="button" disabled={pending} onClick={() => routeEvidence("grant_retailer")}>Grant retailer access</button> : role === "brand" && retailerGrantStatus === "granted" ? <button type="button" disabled={pending} onClick={() => routeEvidence("revoke_retailer")}>Revoke future access</button> : <button type="button" onClick={() => setSection("evidence")}>Open</button>}
       </div>
     </section>
   );
@@ -405,12 +405,12 @@ function ApiSettings({ viewer, signInHref, onNewKey, openConsole }: { viewer: Vi
 
   return (
     <section className="sandbox-portal-panel sandbox-integrations-panel">
-      <div className="sandbox-portal-panel-head"><div><p className="section-kicker">Portal settings</p><h3>API & integrations</h3></div><a href="/developers">Production docs ↗</a></div>
+      <div className="sandbox-portal-panel-head"><div><p className="section-kicker">Portal settings</p><h3>API & integrations</h3></div><a href="/developers">Production docs</a></div>
       <div className="sandbox-integration-grid">
         <div className="sandbox-key-settings">
           <p>Sandbox keys authenticate only <code>/api/sandbox/v1/*</code>. They cannot read private production reports, publish records, or become laboratory signing keys. Each personal sandbox may keep five active keys.</p>
           {!viewer ? (
-            <div className="sandbox-signin-gate"><strong>Create keys under your own identity.</strong><p>Sign in to receive a persistent personal sandbox and revocable <code>tec_sandbox_…</code> credentials.</p><a className="button-dark" href={signInHref}>Sign in and create my sandbox →</a></div>
+            <div className="sandbox-signin-gate"><strong>Create keys under your own identity.</strong><p>Sign in to receive a persistent personal sandbox and revocable <code>tec_sandbox_…</code> credentials.</p><a className="button-dark" href={signInHref}>Sign in and create my sandbox</a></div>
           ) : (
             <>
               {newKey ? <div className="sandbox-new-key"><span>New sandbox key · shown once</span><code>{newKey}</code><button type="button" onClick={copyKey}>Copy key</button></div> : null}
@@ -427,8 +427,8 @@ function ApiSettings({ viewer, signInHref, onNewKey, openConsole }: { viewer: Vi
           <span>Authorization</span><code>Bearer tec_sandbox_…</code>
           <span>VLE contract test</span><code>/vle-evidence?tecridId=…&amp;expectedSampleCode=…</code>
           <span>Environment boundary</span><strong>Persistent test state · no production authority</strong>
-          <button type="button" onClick={openConsole}>Open API console →</button>
-          <a href="/laboratory-go-time">Open lab go-time pack ↗</a>
+          <button type="button" onClick={openConsole}>Open API console</button>
+          <a href="/laboratory-go-time">Open lab go-time pack</a>
         </div>
       </div>
     </section>
@@ -441,7 +441,7 @@ function OrganizationSettings({ viewer, active, signInHref, signOutHref, persist
       <div className="sandbox-portal-panel-head"><div><p className="section-kicker">Account</p><h3>Organization settings</h3></div><span>{persistent ? "Saved" : "Preview"}</span></div>
       <div className="sandbox-settings-grid">
         <dl><div><dt>Workspace name</dt><dd>{active.name}</dd></div><div><dt>Organization type</dt><dd>{active.label}</dd></div><div><dt>Environment</dt><dd>Fictional personal sandbox</dd></div><div><dt>Production issuance</dt><dd>Disabled</dd></div></dl>
-        <div className="sandbox-account-card"><span>Sandbox owner</span><strong>{viewer?.displayName ?? "Anonymous visitor"}</strong><small>{viewer?.email ?? "No saved identity"}</small><p>{viewer ? "Your identity owns the saved sandbox state. It does not authenticate any fictional laboratory role or grant issuance authority." : "Sign in to own this sandbox. Creating a live organization happens separately so demo state never leaks into production."}</p>{viewer ? <><a className="button-dark" href="/dashboard">Open my real organization workspace →</a><a href={signOutHref}>Sign out</a></> : <a className="button-dark" href={signInHref}>Create my sandbox →</a>}</div>
+        <div className="sandbox-account-card"><span>Sandbox owner</span><strong>{viewer?.displayName ?? "Anonymous visitor"}</strong><small>{viewer?.email ?? "No saved identity"}</small><p>{viewer ? "Your identity owns the saved sandbox state. It does not authenticate any fictional laboratory role or grant issuance authority." : "Sign in to own this sandbox. Creating a live organization happens separately so demo state never leaks into production."}</p>{viewer ? <><a className="button-dark" href="/dashboard">Open my real organization workspace</a><a href={signOutHref}>Sign out</a></> : <a className="button-dark" href={signInHref}>Create my sandbox</a>}</div>
       </div>
     </section>
   );
@@ -473,13 +473,13 @@ function BrandPortal({ stage, certificationRequestStatus, certifierDeliveryStatu
         </dl>
         <div className="sandbox-next-action">
           <span>What the brand sees</span>
-          {stage === "issued" ? <><strong>The laboratory-issued record is ready.</strong><p>The public resolver can prove the issuer, status, and fingerprint while the values remain controlled. Atlas decides which named recipients may receive which findings.</p><button type="button" onClick={() => switchRole("retailer")}>See the retailer view →</button></> : <><strong>The PDF is evidence, not yet a TECRID.</strong><p>Atlas has preserved the original file fingerprint. Northstar must claim, compare, confirm, and sign the transcription.</p><button type="button" onClick={() => switchRole("laboratory")}>Continue as the laboratory →</button></>}
+          {stage === "issued" ? <><strong>The laboratory-issued record is ready.</strong><p>The public resolver can prove the issuer, status, and fingerprint while the values remain controlled. Atlas decides which named recipients may receive which findings.</p><button type="button" onClick={() => switchRole("retailer")}>See the retailer view</button></> : <><strong>The PDF is evidence, not yet a TECRID.</strong><p>Atlas has preserved the original file fingerprint. Northstar must claim, compare, confirm, and sign the transcription.</p><button type="button" onClick={() => switchRole("laboratory")}>Continue as the laboratory</button></>}
         </div>
       </div>
       <div className="sandbox-routing-control">
-        <div><span>Recipient 01 · ICS Certification</span><strong>Lead, cadmium, arsenic, mercury</strong><small>Future TECRIDs for AP-AVO-SEA-05 · {certificationRequestStatus}</small>{certificationRequestStatus === "pending" ? <button type="button" disabled={pending} onClick={() => routeEvidence("approve_certifier")}>Approve certifier request →</button> : <button type="button" onClick={() => switchRole("certifier")}>View certifier →</button>}</div>
-        <div><span>Recipient 02 · Market Square</span><strong>Status + approved contaminant panel</strong><small>Independent retailer grant · {retailerGrantStatus.replaceAll("_", " ")}</small>{["not_granted", "revoked"].includes(retailerGrantStatus) ? <button type="button" disabled={pending} onClick={() => routeEvidence("grant_retailer")}>Ungate for retailer →</button> : <button type="button" disabled={pending} onClick={() => routeEvidence("revoke_retailer")}>Revoke future delivery</button>}</div>
-        <div className="route-token-state"><span>Laboratory route</span><strong>Northstar · AP-AVO-SEA-05</strong><small>ICS: {certifierDeliveryStatus.replaceAll("_", " ")} · retailer: {retailerDeliveryStatus.replaceAll("_", " ")}</small><button type="button" onClick={() => switchRole("laboratory")}>Inspect laboratory route →</button></div>
+        <div><span>Recipient 01 · ICS Certification</span><strong>Lead, cadmium, arsenic, mercury</strong><small>Future TECRIDs for AP-AVO-SEA-05 · {certificationRequestStatus}</small>{certificationRequestStatus === "pending" ? <button type="button" disabled={pending} onClick={() => routeEvidence("approve_certifier")}>Approve certifier request</button> : <button type="button" onClick={() => switchRole("certifier")}>View certifier</button>}</div>
+        <div><span>Recipient 02 · Market Square</span><strong>Status + approved contaminant panel</strong><small>Independent retailer grant · {retailerGrantStatus.replaceAll("_", " ")}</small>{["not_granted", "revoked"].includes(retailerGrantStatus) ? <button type="button" disabled={pending} onClick={() => routeEvidence("grant_retailer")}>Ungate for retailer</button> : <button type="button" disabled={pending} onClick={() => routeEvidence("revoke_retailer")}>Revoke future delivery</button>}</div>
+        <div className="route-token-state"><span>Laboratory route</span><strong>Northstar · AP-AVO-SEA-05</strong><small>ICS: {certifierDeliveryStatus.replaceAll("_", " ")} · retailer: {retailerDeliveryStatus.replaceAll("_", " ")}</small><button type="button" onClick={() => switchRole("laboratory")}>Inspect laboratory route</button></div>
       </div>
     </section>
   );
@@ -506,7 +506,7 @@ function LaboratoryPortal({ stage, pending, certificationRequestStatus, certifie
       </div>
       <div className="sandbox-lab-action">
         <div><strong>{stage === "submitted" ? "Authenticate the laboratory relationship." : stage === "claimed" ? "Compare every field with the source report." : stage === "confirmed" ? "Apply the sandbox laboratory signature." : "The append-only record is complete."}</strong><p>{stage === "issued" ? "A correction or revocation would create a new version rather than erase this one." : "This action is validated by the sandbox endpoint and affects only this browser session."}</p></div>
-        {routeAvailable ? <button className="button-dark" type="button" disabled={pending} onClick={() => routeEvidence("deliver_tecrid")}>{pending ? "Routing…" : "Route to active grants →"}</button> : <button className="button-dark" type="button" disabled={pending || !action} onClick={() => action && advance(action)}>{pending ? "Validating…" : stage === "issued" ? "No undelivered active grant" : button} {action ? "→" : "✓"}</button>}
+        {routeAvailable ? <button className="button-dark" type="button" disabled={pending} onClick={() => routeEvidence("deliver_tecrid")}>{pending ? "Routing…" : "Route to active grants"}</button> : <button className="button-dark" type="button" disabled={pending || !action} onClick={() => action && advance(action)}>{pending ? "Validating…" : stage === "issued" ? "No undelivered active grant" : button}</button>}
       </div>
     </section>
   );
@@ -519,7 +519,7 @@ function SupplierPortal({ stage, switchRole }: { stage: Stage; switchRole: (role
       <div className="sandbox-declaration">
         <div><span>Supplier lot</span><strong>SI-AVO-260812</strong></div><div><span>Declared composition</span><strong>Avocado oil · no other oils declared</strong></div><div><span>Destination</span><strong>Atlas Pantry</strong></div><div><span>Evidence relationship</span><strong>{stage === "issued" ? "Laboratory-issued record linked" : "Brand report awaiting full confirmation"}</strong></div>
       </div>
-      <div className="sandbox-boundary-card"><strong>A supplier declaration is not a laboratory finding.</strong><p>TECRID preserves both statements as different evidence objects. It does not silently turn the supplier’s claim into a laboratory conclusion.</p><button type="button" onClick={() => switchRole("laboratory")}>Inspect the laboratory evidence →</button></div>
+      <div className="sandbox-boundary-card"><strong>A supplier declaration is not a laboratory finding.</strong><p>TECRID preserves both statements as different evidence objects. It does not silently turn the supplier’s claim into a laboratory conclusion.</p><button type="button" onClick={() => switchRole("laboratory")}>Inspect the laboratory evidence</button></div>
     </section>
   );
 }
@@ -536,7 +536,7 @@ function RetailerPortal({ stage, retailerGrantStatus, retailerDeliveryStatus, sw
         <div className={issued ? "complete" : ""}><span>{issued ? "✓" : "Pending"}</span><strong>Laboratory TECRID issued</strong><small>{issued ? "Sandbox signature valid" : "No issued TECRID"}</small></div>
         <div className={received ? "complete" : ""}><span>{received ? "✓" : "Pending"}</span><strong>Recipient view delivered</strong><small>{received ? "Status and approved panel frozen" : "No evidence package in this account"}</small></div>
       </div>
-      <div className="sandbox-retailer-action"><p>{received ? "Market Square received its own fingerprinted view. The ICS Certification grant neither created nor enlarged this retailer grant." : "A resolvable TECRID may exist, but controlled findings do not enter the retailer account until Atlas grants this recipient and Northstar routes the record."}</p><button type="button" onClick={() => switchRole(received ? "brand" : retailerGrantStatus === "granted" ? "laboratory" : "brand")}>{received ? "Inspect controller grants →" : retailerGrantStatus === "granted" ? "Route as the laboratory →" : "Request brand permission →"}</button></div>
+      <div className="sandbox-retailer-action"><p>{received ? "Market Square received its own fingerprinted view. The ICS Certification grant neither created nor enlarged this retailer grant." : "A resolvable TECRID may exist, but controlled findings do not enter the retailer account until Atlas grants this recipient and Northstar routes the record."}</p><button type="button" onClick={() => switchRole(received ? "brand" : retailerGrantStatus === "granted" ? "laboratory" : "brand")}>{received ? "Inspect controller grants" : retailerGrantStatus === "granted" ? "Route as the laboratory" : "Request brand permission"}</button></div>
     </section>
   );
 }
@@ -551,7 +551,7 @@ function CertifierPortal({ stage, certificationRequestStatus, certifierDeliveryS
         <div><span>Controller decision</span><strong>{certificationRequestStatus === "approved" ? "Approved exactly as requested" : "Pending Atlas Pantry"}</strong><small>No retailer or government access implied</small></div>
         <div><span>Delivery</span><strong>{received ? "TECRID view received" : "No result package yet"}</strong><small>{received ? "Four result rows · recipient snapshot frozen" : "The certifier cannot pull controlled findings itself"}</small></div>
       </div>
-      {received ? <div className="sandbox-certifier-results"><div><strong>Delivered findings · invented sandbox values</strong><code>SBX·NORTHSTAR-26-AVO8F2C1</code></div>{certifierFindings.map((finding) => <div key={finding.analyte}><span>{finding.analyte}</span><code>{finding.result} {finding.unit}</code><i>In scope</i></div>)}<p>The avocado-authenticity findings remain outside this heavy-metals grant. A different program must request them separately.</p></div> : <div className="sandbox-boundary-card"><strong>A request is not access.</strong><p>ICS Certification can define the evidence it needs, but Atlas must approve the scope and the named laboratory must deliver the issued TECRID.</p><button type="button" onClick={() => switchRole(certificationRequestStatus === "approved" ? "laboratory" : "brand")}>{certificationRequestStatus === "approved" ? "Continue as laboratory →" : "Ask Atlas to approve →"}</button></div>}
+      {received ? <div className="sandbox-certifier-results"><div><strong>Delivered findings · invented sandbox values</strong><code>SBX·NORTHSTAR-26-AVO8F2C1</code></div>{certifierFindings.map((finding) => <div key={finding.analyte}><span>{finding.analyte}</span><code>{finding.result} {finding.unit}</code><i>In scope</i></div>)}<p>The avocado-authenticity findings remain outside this heavy-metals grant. A different program must request them separately.</p></div> : <div className="sandbox-boundary-card"><strong>A request is not access.</strong><p>ICS Certification can define the evidence it needs, but Atlas must approve the scope and the named laboratory must deliver the issued TECRID.</p><button type="button" onClick={() => switchRole(certificationRequestStatus === "approved" ? "laboratory" : "brand")}>{certificationRequestStatus === "approved" ? "Continue as laboratory" : "Ask Atlas to approve"}</button></div>}
     </section>
   );
 }
@@ -569,8 +569,8 @@ function ApiConsole({ stage, pending, response, sendRequest, authenticated, open
         <h3>Public docs in front.<br />Credentials and activity in the portal.</h3>
         <p>The public website should explain what the API does and show examples. API keys, scopes, usage, webhooks, logs, and test tools belong inside the authenticated organization portal.</p>
         <dl><div><dt>Environment</dt><dd>{authenticated ? "Personal sandbox" : "Public preview"}</dd></div><div><dt>Authentication</dt><dd>{authenticated ? "Sandbox bearer key" : "No credential selected"}</dd></div><div><dt>Persistence</dt><dd>{authenticated ? "Saved to your identity" : "Browser demonstration"}</dd></div><div><dt>Live issuance</dt><dd>Disabled</dd></div></dl>
-        <button className="sandbox-api-settings-link" type="button" onClick={openSettings}>Manage keys in Organization portal → API & integrations.</button>
-        <a href="/developers">Open production API reference ↗</a>
+        <button className="sandbox-api-settings-link" type="button" onClick={openSettings}>Manage keys in Organization portal API & integrations.</button>
+        <a href="/developers">Open production API reference</a>
       </div>
       <div className="sandbox-api-request">
         <div className="sandbox-api-bar"><span>GET</span><code>/api/sandbox/v1/scenario?stage={stage}</code><button type="button" disabled={pending} onClick={sendRequest}>{pending ? "Sending…" : "Send request"}</button></div>

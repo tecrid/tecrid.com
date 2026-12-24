@@ -52,7 +52,7 @@ export default function LaboratoryGoTimePage() {
           <p className="atlas-kicker">Lab go-time pack · sandbox first</p>
           <h1>If your laboratory says GO tomorrow, start here.</h1>
           <p>Run a sandbox issuance, authenticate a test API call, and exercise the candidate VLE sample-link contract today. Production authority remains locked until the laboratory passes every issuer-verification gate.</p>
-          <div><a className="atlas-button" href="/sandbox?role=laboratory&amp;section=integrations">Create a laboratory sandbox key →</a><a href="/join?role=laboratory">Create the real lab workspace →</a></div>
+          <div><a className="atlas-button" href="/sandbox?role=laboratory&amp;section=integrations">Create a laboratory sandbox key</a><a href="/join?role=laboratory">Create the real lab workspace</a></div>
         </div>
         <aside><span>Same-day outcome</span><strong>One issued sandbox TECRID</strong><small>One authenticated scenario call · one sample-code match test · zero production claims</small></aside>
       </PageHero>
@@ -70,8 +70,8 @@ export default function LaboratoryGoTimePage() {
       <section className="atlas-lab-gotime-sandbox">
         <div><p className="atlas-kicker">End-to-end sandbox</p><h2>Request. Issue. Call. Match.</h2><p>The test key is created inside your signed-in sandbox and shown once. Only its one-way hash is stored. It is limited to <code>/api/sandbox/v1/*</code> and cannot issue or read production records.</p></div>
         <ol>
-          <li><span>01</span><div><strong>Request access and create a key</strong><p>Open the laboratory role directly at API &amp; integrations. Sign in, create a personal sandbox, and copy the <code>tec_sandbox_…</code> key when it is shown.</p><a href="/sandbox?role=laboratory&amp;section=integrations">Open laboratory API settings →</a></div></li>
-          <li><span>02</span><div><strong>Issue the fictional sandbox record</strong><p>Use Evidence workflow to claim, confirm, and issue <code>SBX·NORTHSTAR-26-AVO8F2C1</code>. The fictional record has no production authority.</p><a href="/sandbox?role=laboratory&amp;section=evidence">Run the issuance flow →</a></div></li>
+          <li><span>01</span><div><strong>Request access and create a key</strong><p>Open the laboratory role directly at API &amp; integrations. Sign in, create a personal sandbox, and copy the <code>tec_sandbox_…</code> key when it is shown.</p><a href="/sandbox?role=laboratory&amp;section=integrations">Open laboratory API settings</a></div></li>
+          <li><span>02</span><div><strong>Issue the fictional sandbox record</strong><p>Use Evidence workflow to claim, confirm, and issue <code>SBX·NORTHSTAR-26-AVO8F2C1</code>. The fictional record has no production authority.</p><a href="/sandbox?role=laboratory&amp;section=evidence">Run the issuance flow</a></div></li>
           <li><span>03</span><div><strong>Make an authenticated test call</strong><pre><code>{`curl "https://tecrid.com/api/sandbox/v1/scenario" \\\n  -H "Authorization: Bearer $TECRID_SANDBOX_KEY"`}</code></pre></div></li>
           <li><span>04</span><div><strong>Test the VLE sample-code match</strong><pre><code>{`curl --get "https://tecrid.com/api/sandbox/v1/vle-evidence" \\\n  -H "Authorization: Bearer $TECRID_SANDBOX_KEY" \\\n  --data-urlencode "tecridId=SBX·NORTHSTAR-26-AVO8F2C1" \\\n  --data-urlencode "expectedSampleCode=VLE-SAMPLE-AVO-260812-A"`}</code></pre><p>The endpoint returns the candidate evidence envelope only after sandbox issuance and only when the expected Sample code matches.</p></div></li>
         </ol>
@@ -85,15 +85,15 @@ export default function LaboratoryGoTimePage() {
           <div><span>Boundary</span><strong>A matching code links two records. It does not prove representative sampling, custody, analytical correctness, certification, or qualification.</strong></div>
           <div><span>VLE decision</span><strong>VLE QUALIFIED is a separate deterministic outcome. It must never appear without authenticated TECRID-linked evidence and every applicable VLE requirement.</strong></div>
         </div>
-        <div className="atlas-lab-gotime-vle-links"><a href="https://vle-navy.vercel.app/for-laboratories" target="_blank" rel="noreferrer">Open the current VLE laboratory page ↗</a><a href="https://vle.exchange/for-laboratories" target="_blank" rel="noreferrer">vle.exchange laboratory page · use after domain cutover ↗</a></div>
+        <div className="atlas-lab-gotime-vle-links"><a href="https://vle-navy.vercel.app/for-laboratories" target="_blank" rel="noreferrer">Open the current VLE laboratory page</a><a href="https://vle.exchange/for-laboratories" target="_blank" rel="noreferrer">vle.exchange laboratory page · use after domain cutover</a></div>
       </section>
 
       <section className="atlas-lab-gotime-checklist">
         <div><p className="atlas-kicker">Lab says GO tomorrow</p><h2>Six checks before the first live report.</h2></div>
-        <ol>{checklist.map(([title, copy], index) => <li key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><strong>{title}</strong><p>{copy}</p>{title === "Report payload" ? <><pre><code>{sampleReportPayload}</code></pre><p><a href="/developers#report-mark">Open the implemented reserve and finalize reference →</a></p></> : null}{title === "Support" ? <p><a href="https://contaminantstandards.com/contact" target="_blank" rel="noreferrer">ICS contact page ↗</a> · <a href="mailto:karen@paleofoundation.com">karen@paleofoundation.com</a></p> : null}</div></li>)}</ol>
+        <ol>{checklist.map(([title, copy], index) => <li key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><strong>{title}</strong><p>{copy}</p>{title === "Report payload" ? <><pre><code>{sampleReportPayload}</code></pre><p><a href="/developers#report-mark">Open the implemented reserve and finalize reference</a></p></> : null}{title === "Support" ? <p><a href="https://contaminantstandards.com/contact" target="_blank" rel="noreferrer">ICS contact page</a> · <a href="mailto:karen@paleofoundation.com">karen@paleofoundation.com</a></p> : null}</div></li>)}</ol>
       </section>
 
-      <section className="atlas-role-cta"><div><p className="atlas-kicker">Test before production</p><h2>Prove the handoff with one fictional record.</h2><p>The sandbox proves integration behavior only. It does not verify a real laboratory, certify a report, grant production authority, or create VLE QUALIFIED status.</p></div><a href="/sandbox?role=laboratory&amp;section=integrations">Start the lab sandbox <span>↗</span></a></section>
+      <section className="atlas-role-cta"><div><p className="atlas-kicker">Test before production</p><h2>Prove the handoff with one fictional record.</h2><p>The sandbox proves integration behavior only. It does not verify a real laboratory, certify a report, grant production authority, or create VLE QUALIFIED status.</p></div><a href="/sandbox?role=laboratory&amp;section=integrations">Start the lab sandbox</a></section>
 
     </PublicPage>
   );

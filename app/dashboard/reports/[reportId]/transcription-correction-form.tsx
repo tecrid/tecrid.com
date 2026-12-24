@@ -96,7 +96,7 @@ export function TranscriptionCorrectionForm({ report, initialResults }: {
           ))}
         </div>
         <button className="add-result-button" type="button" onClick={() => setRows((current) => [...current, { analyte: "", symbol: "", resultText: "", unit: "", loqText: "", method: "" }])}>+ Add finding</button>
-        <button className="button-dark" type="submit" disabled={pending}>{pending ? "Recording correction…" : "Return corrected transcription to laboratory →"}</button>
+        <button className="button-dark" type="submit" disabled={pending}>{pending ? "Recording correction…" : "Return corrected transcription to laboratory"}</button>
         <p className="form-message" role="status">{message}</p>
       </form>
     </section>

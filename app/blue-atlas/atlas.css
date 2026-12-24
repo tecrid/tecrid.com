@@ -84,3 +84,5 @@
 .atlas-definition-limits>p{margin-top:22px;max-width:760px}.atlas-definition-limits ul{margin:20px 0 0;padding-left:22px;color:var(--muted)}
 .atlas-definition-limits li+li{margin-top:10px}
 @media(max-width:650px){.atlas-definition-hero{padding-block:32px 42px}.atlas-definition-hero h1{letter-spacing:-1.4px;font-size:36px}.atlas-definition-hero>.atlas-container>p{font-size:16px}.atlas-tag-proof{grid-template-columns:1fr;gap:32px;margin-top:28px}.atlas-example-tag{padding:20px}.atlas-tag-heading>span{max-width:95px;text-align:right}.atlas-example-tag dl>div{grid-template-columns:90px 1fr}.atlas-tag-proofs{gap:24px}.atlas-tag-proofs h2{font-size:28px}.atlas-definition-how{grid-template-columns:1fr;gap:32px;padding-block:45px}.atlas-definition-audiences{padding-block:42px}.atlas-definition-audiences ul{grid-template-columns:1fr;gap:18px}.atlas-definition-limits{padding-block:45px}}
+/* Lookup submit: text label replaces the removed arrow icon; widen the square icon button to fit the label. */
+.atlas .atlas-lookup button{width:auto;padding:0 14px;font-size:13px;font-weight:600}

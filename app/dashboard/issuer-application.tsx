@@ -405,7 +405,7 @@ export function IssuerApplicationPanel({
             <div><p className="section-kicker">Private evidence</p><h3>Upload review documents</h3><p>PDFs remain restricted to your laboratory and ICS reviewers. Each file is fingerprinted when received.</p></div>
             <label>Evidence type<select name="documentType" defaultValue="accreditation_scope"><option value="accreditation_scope">Accreditation scope</option><option value="accreditation_certificate">Accreditation certificate</option><option value="legal_identity">Legal identity or authority</option></select></label>
             <label>PDF evidence<input name="document" type="file" accept="application/pdf,.pdf" required /></label>
-            <button className="button-dark" type="submit" disabled={pending}>{pending ? "Working…" : "Upload private evidence →"}</button>
+            <button className="button-dark" type="submit" disabled={pending}>{pending ? "Working…" : "Upload private evidence"}</button>
             <p className="form-message" role="status">{evidenceMessage}</p>
             {documents.length ? <div className="issuer-evidence-list">{documents.map((document) => <a key={document.id} href={`/api/issuer-application/evidence/${encodeURIComponent(document.id)}`} target="_blank" rel="noreferrer"><strong>{document.documentType.replaceAll("_", " ")}</strong><span>{document.filename}</span><code>{document.sha256.slice(0, 12)}…{document.sha256.slice(-8)}</code></a>)}</div> : <p className="empty-state">No private verification documents uploaded yet.</p>}
           </form>
@@ -414,7 +414,7 @@ export function IssuerApplicationPanel({
             <div><p className="section-kicker">Cryptographic gate</p><h3>{keyComplete ? "Key control verified" : "Prove control of the issuer key"}</h3><p>{keyComplete ? "The submitted public key verified a canonical TECRID challenge and signing-format test." : "TECRID issues a single-use canonical payload. The laboratory must sign its exact UTF-8 bytes with the private key corresponding to the submitted public key."}</p></div>
             {keyComplete ? <div className="key-conformance-complete"><strong>Passed</strong><span>Key control and signing conformance are recorded separately from ICS identity and scope review.</span></div> : <>
               {!application.publicKeyJwk ? <form className="issuer-evidence-form" onSubmit={savePublicKey}><div><p className="section-kicker">Signing key</p><h3>Record the public key</h3><p>Submit only the public Ed25519 key. This does not approve the laboratory.</p></div><label>Key ID<input name="keyId" required /></label><label>Public JWK<textarea name="publicKeyJwk" required rows={4} /></label><button className="button-dark" type="submit" disabled={pending}>Save public signing key</button>{message ? <p className="form-message" role="status">{message}</p> : null}</form> : null}
-              <button className="button-dark" type="button" onClick={createChallenge} disabled={pending}>{challenge ? "Replace challenge" : "Create 15-minute challenge"} →</button>
+              <button className="button-dark" type="button" onClick={createChallenge} disabled={pending}>{challenge ? "Replace challenge" : "Create 15-minute challenge"}</button>
               {challenge ? <>
                 <label>Canonical challenge payload<textarea readOnly rows={7} value={challenge.canonicalPayload} /></label>
                 <small>Expires {new Date(challenge.expiresAt).toLocaleString()} · Sign the payload exactly as shown.</small>
@@ -422,9 +422,9 @@ export function IssuerApplicationPanel({
                   <strong>Use the encrypted browser key generated above</strong>
                   <label>TECRID key file<input type="file" accept="application/json,.json" onChange={(event) => setKeystoreFile(event.target.files?.[0] ?? null)} /></label>
                   <label>Key-file passphrase<input type="password" value={keyPassphrase} onChange={(event) => setKeyPassphrase(event.target.value)} autoComplete="current-password" /></label>
-                  <button type="button" onClick={signWithDownloadedKey} disabled={pending}>Sign locally and verify →</button>
+                  <button type="button" onClick={signWithDownloadedKey} disabled={pending}>Sign locally and verify</button>
                 </div>
-                <details className="external-signature-details"><summary>Using an HSM or external key manager?</summary><label>Base64url signature<textarea rows={4} value={externalSignature} onChange={(event) => setExternalSignature(event.target.value)} placeholder="Paste the Ed25519 signature without padding" /></label><button type="button" onClick={() => verifyChallenge(externalSignature)} disabled={pending || !externalSignature}>Verify external signature →</button></details>
+                <details className="external-signature-details"><summary>Using an HSM or external key manager?</summary><label>Base64url signature<textarea rows={4} value={externalSignature} onChange={(event) => setExternalSignature(event.target.value)} placeholder="Paste the Ed25519 signature without padding" /></label><button type="button" onClick={() => verifyChallenge(externalSignature)} disabled={pending || !externalSignature}>Verify external signature</button></details>
               </> : null}
               <p className="form-message" role="status">{challengeMessage}</p>
             </>}
@@ -482,8 +482,8 @@ export function IssuerApplicationPanel({
           <label>Public JWK<textarea name="publicKeyJwk" value={publicKeyJwk} onChange={(event) => setPublicKeyJwk(event.target.value)} rows={5} placeholder={'{"kty":"OKP","crv":"Ed25519","x":"…"}'} required /></label>
         </details>
         <label className="attestation-check"><input name="attested" type="checkbox" required /><span>I attest that this application is accurate and that payment has no bearing on the review outcome.</span></label>
-        <p className="collection-notice">Application materials are restricted to issuer verification, record integrity, support, and legal obligations; submitting them does not create a public laboratory profile. Review <a href="/privacy" target="_blank">Privacy &amp; Data Governance ↗</a>.</p>
-        </fieldset><div className="issuer-step-actions">{step > 0 ? <button type="button" onClick={() => setStep(step - 1)}>Back</button> : null}{step < 3 ? <button className="button-dark" type="button" onClick={(event) => { const fields = event.currentTarget.form!.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("fieldset:not([hidden]) input, fieldset:not([hidden]) textarea, fieldset:not([hidden]) select"); if ([...fields].every(field => field.reportValidity())) setStep(step + 1); }}>Continue</button> : <button className="button-dark" type="submit" disabled={pending}>{pending ? "Submitting…" : "Submit for ICS review →"}</button>}</div>
+        <p className="collection-notice">Application materials are restricted to issuer verification, record integrity, support, and legal obligations; submitting them does not create a public laboratory profile. Review <a href="/privacy" target="_blank">Privacy &amp; Data Governance</a>.</p>
+        </fieldset><div className="issuer-step-actions">{step > 0 ? <button type="button" onClick={() => setStep(step - 1)}>Back</button> : null}{step < 3 ? <button className="button-dark" type="button" onClick={(event) => { const fields = event.currentTarget.form!.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("fieldset:not([hidden]) input, fieldset:not([hidden]) textarea, fieldset:not([hidden]) select"); if ([...fields].every(field => field.reportValidity())) setStep(step + 1); }}>Continue</button> : <button className="button-dark" type="submit" disabled={pending}>{pending ? "Submitting…" : "Submit for ICS review"}</button>}</div>
         <p className="form-message" role="status">{message}</p>
       </form>
     </section>

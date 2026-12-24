@@ -25,7 +25,7 @@ export default async function SubmitReportPage() {
           Submit a report privately, preserve its exact fingerprint, transcribe the findings,
           and ask the named laboratory to confirm and sign the canonical record.
         </p>
-        <a className="atlas-button" href={intakeHref}>Start private intake <span>→</span></a>
+        <a className="atlas-button" href={intakeHref}>Start private intake</a>
       </PageHero>
       <section className="atlas-intake-trust-strip" aria-label="Report intake states">
         <article><span>01</span><strong>Brand submitted</strong><p>The original PDF remains private and receives an immutable SHA-256 fingerprint.</p></article>

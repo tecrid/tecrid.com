@@ -31,14 +31,14 @@ export default async function DisclosureOperationsPage() {
           <p className="section-kicker">Organization required</p>
           <h2>Create a workspace before importing regulated disclosure data.</h2>
           <p>Your organization owns the portfolio, import history, exceptions, and public endpoints.</p>
-          <Link className="button-dark" href="/dashboard">Create organization →</Link>
+          <Link className="button-dark" href="/dashboard">Create organization</Link>
         </section>
       ) : !supported ? (
         <section className="disclosure-access-state">
           <p className="section-kicker">Limited pilot</p>
           <h2>This workflow currently accepts brand and laboratory workspaces.</h2>
           <p>Retailer monitoring and procurement endpoints are the receiving side of this system and will follow the disclosure pilot.</p>
-          <Link className="button-dark" href="/dashboard">Return to dashboard →</Link>
+          <Link className="button-dark" href="/dashboard">Return to dashboard</Link>
         </section>
       ) : data ? (
         <DisclosureOperationsClient

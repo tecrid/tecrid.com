@@ -20,7 +20,7 @@ export default function IntegratePage() {
     <PublicPage className="atlas-integration-page">
 
       <PageHero className="atlas-integration-hero">
-        <div><p className="atlas-kicker">Agent-guided onboarding</p><h1>Open the repo.<br />Type <code>integrate</code>.</h1><p>The public TECRID Connect repository contains instructions for Codex and Claude Code, a machine-readable role manifest, a read-only preflight, the API client, MCP tools, LIMS starter profiles, and a required completion report.</p><div className="atlas-integration-hero-actions"><a className="atlas-button" href="https://github.com/tecrid/tecrid-connect" target="_blank" rel="noreferrer">Open the GitHub repository ↗</a><a href="/downloads/tecrid-connect.zip" download>Download ZIP ↓</a></div></div>
+        <div><p className="atlas-kicker">Agent-guided onboarding</p><h1>Open the repo.<br />Type <code>integrate</code>.</h1><p>The public TECRID Connect repository contains instructions for Codex and Claude Code, a machine-readable role manifest, a read-only preflight, the API client, MCP tools, LIMS starter profiles, and a required completion report.</p><div className="atlas-integration-hero-actions"><a className="atlas-button" href="https://github.com/tecrid/tecrid-connect" target="_blank" rel="noreferrer">Open the GitHub repository</a><a href="/downloads/tecrid-connect.zip" download>Download ZIP</a></div></div>
         <aside><span>Type this in the coding agent</span><pre><code>integrate</code></pre><small>One word starts discovery. Human approval still controls identity, secrets, deployment, and production writes.</small></aside>
       </PageHero>
 
@@ -41,7 +41,7 @@ export default function IntegratePage() {
         <ul><li><strong>Identity</strong><span>A person signs in, creates or selects the organization, and completes any issuer or program verification.</span></li><li><strong>Secrets</strong><span>A person places the TECRID API key and any laboratory signing key into approved custody. Keys are never requested in chat.</span></li><li><strong>Release authority</strong><span>A laboratory owner approves the mapped release event; a brand approves disclosures; a recipient approves its reliance rules.</span></li><li><strong>Production</strong><span>Deployment and the first production write require explicit approval after the integration report is reviewed.</span></li></ul>
       </section>
 
-      <section className="atlas-integration-start"><div><p className="atlas-kicker">Start free</p><h2>Create the workspace first, or let the agent build until it reaches the credential gate.</h2><p>TECRID account creation, public resolution, laboratory verification, and the founding pilot are free.</p></div><div><a href="/join">Create a workspace <span>↗</span></a><a href="https://github.com/tecrid/tecrid-connect" target="_blank" rel="noreferrer">Open TECRID Connect <span>↗</span></a></div></section>
+      <section className="atlas-integration-start"><div><p className="atlas-kicker">Start free</p><h2>Create the workspace first, or let the agent build until it reaches the credential gate.</h2><p>TECRID account creation, public resolution, laboratory verification, and the founding pilot are free.</p></div><div><a href="/join">Create a workspace</a><a href="https://github.com/tecrid/tecrid-connect" target="_blank" rel="noreferrer">Open TECRID Connect</a></div></section>
 
     </PublicPage>
   );

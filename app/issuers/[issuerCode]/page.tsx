@@ -42,7 +42,7 @@ export default async function IssuerPage({ params }: PageProps) {
         </div>
         <dl className="atlas-issuer-facts">
           <div><dt>Legal identity</dt><dd>{issuer.legalName}</dd></div>
-          <div><dt>Website</dt><dd>{issuer.website ? <a href={issuer.website} target="_blank" rel="noreferrer">{issuer.website} ↗</a> : "Not published"}</dd></div>
+          <div><dt>Website</dt><dd>{issuer.website ? <a href={issuer.website} target="_blank" rel="noreferrer">{issuer.website}</a> : "Not published"}</dd></div>
           <div><dt>Accreditation</dt><dd>{issuer.accreditation?.body ? `${issuer.accreditation.body}${issuer.accreditation.number ? ` · ${issuer.accreditation.number}` : ""}${issuer.accreditation.expiresOn ? ` · expires ${issuer.accreditation.expiresOn}` : ""}` : "No public accreditation claim recorded"}</dd></div>
           <div><dt>Signing key</dt><dd>{issuer.signingKey ? <><code>{issuer.signingKey.keyId}</code><small>{issuer.signingKey.algorithm} · reviewed {new Date(issuer.signingKey.verifiedAt).toLocaleDateString()}</small></> : "No reviewed signing key published"}</dd></div>
         </dl>

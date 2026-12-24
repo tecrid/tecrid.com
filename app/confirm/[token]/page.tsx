@@ -42,7 +42,7 @@ export default async function ConfirmLegacyReportPage({ params }: PageProps) {
         <div className="atlas-document-proof-panel atlas-confirmation-document">
           <div><span>Exact private document</span><strong>{report.sourceFilename}</strong><small>Report {report.reportNumber || "number not supplied"} · Order {report.orderNumber || "not supplied"}</small></div>
           <div><span>SHA-256 fingerprint</span><code>{report.sourceSha256}</code><small>This fingerprint will be included in the signed TECRID payload</small></div>
-          {claimedByCurrentOrganization || membership?.organization.id === report.submittingOrganizationId ? <a href={`/api/legacy-reports/${encodeURIComponent(report.id)}/document`} target="_blank" rel="noreferrer">Inspect PDF ↗</a> : <small>Claim access before opening the private PDF</small>}
+          {claimedByCurrentOrganization || membership?.organization.id === report.submittingOrganizationId ? <a href={`/api/legacy-reports/${encodeURIComponent(report.id)}/document`} target="_blank" rel="noreferrer">Inspect PDF</a> : <small>Claim access before opening the private PDF</small>}
         </div>
         {report.discrepancyNote ? <div className="atlas-discrepancy-banner"><strong>Recorded discrepancy</strong><p>{report.discrepancyNote}</p></div> : null}
         <div className="atlas-public-results atlas-private-results atlas-confirmation-results">
