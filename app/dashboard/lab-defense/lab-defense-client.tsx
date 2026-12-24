@@ -31,7 +31,7 @@ export function LabDefenseClient() {
         <label>Case title<input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Lot 24-08 interlaboratory review" /></label>
         <label>Purpose<textarea value={purpose} onChange={(event) => setPurpose(event.target.value)} placeholder="Document the context needed for a technical review." /></label>
         <div className="form-pair"><label>First TECRID<input value={leftIdentifier} onChange={(event) => setLeftIdentifier(event.target.value)} placeholder="TECRID·LABA-26-…" /></label><label>Second TECRID<input value={rightIdentifier} onChange={(event) => setRightIdentifier(event.target.value)} placeholder="TECRID·LABB-26-…" /></label></div>
-        <button className="button-mint" type="button" disabled={busy} onClick={() => void createCase()}>{busy ? "Building case…" : "Create evidence case →"}</button>
+        <button className="button-mint" type="button" disabled={busy} onClick={() => void createCase()}>{busy ? "Building case…" : "Create evidence case"}</button>
         <p aria-live="polite">{message}</p>
       </div>
     </section>

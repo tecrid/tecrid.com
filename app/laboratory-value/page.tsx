@@ -41,7 +41,7 @@ export default function LaboratoryValuePage() {
 
         <section className="atlas-lab-value-proof-boundary"><div><span>What TECRID proves</span><p>Which reviewed laboratory signed the record, what it contained, the final-document fingerprint, its current status, and its visible version history.</p></div><div><span>What it does not prove</span><p>TECRID does not replace accreditation, representative sampling, analytical competence, regulatory judgment, or interpretation, and it makes no product-safety or certification claim.</p></div></section>
 
-        <footer className="atlas-lab-value-cta"><div><p className="atlas-kicker">Free founding laboratory pilot</p><h2>Make authentic laboratory evidence easier to verify and harder to impersonate.</h2></div><div><a href="/laboratory-pilot">Review the pilot →</a><a href="/join?role=laboratory">Create a laboratory workspace →</a><a href="/integrate">See one-word integration →</a></div></footer>
+        <footer className="atlas-lab-value-cta"><div><p className="atlas-kicker">Free founding laboratory pilot</p><h2>Make authentic laboratory evidence easier to verify and harder to impersonate.</h2></div><div><a href="/laboratory-pilot">Review the pilot</a><a href="/join?role=laboratory">Create a laboratory workspace</a><a href="/integrate">See one-word integration</a></div></footer>
       </article>
 
     </PublicPage>

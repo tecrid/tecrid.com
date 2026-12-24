@@ -18,7 +18,7 @@ export function BadgeBuilder({ initialCode }: { initialCode: string }) {
 
   return (
     <section className="badge-builder" aria-labelledby="badge-builder-title">
-      <div className="badge-builder-intro"><p className="section-kicker">Email signature builder</p><h2 id="badge-builder-title">One badge. One durable organization profile.</h2><p>Use the PNG in email clients for broad compatibility. Use the SVG on websites or in print. The image is only meaningful when its link resolves to the organization&apos;s public TECRID profile.</p><a href="/dashboard/sharing">Publish or manage your participant profile →</a></div>
+      <div className="badge-builder-intro"><p className="section-kicker">Email signature builder</p><h2 id="badge-builder-title">One badge. One durable organization profile.</h2><p>Use the PNG in email clients for broad compatibility. Use the SVG on websites or in print. The image is only meaningful when its link resolves to the organization&apos;s public TECRID profile.</p><a href="/dashboard/sharing">Publish or manage your participant profile</a></div>
       <div className="badge-builder-card">
         <label htmlFor="badge-code">TECRID organization code</label>
         <input id="badge-code" value={code} onChange={(event) => setCode(event.target.value)} placeholder="PFND" autoComplete="off" />
@@ -26,7 +26,7 @@ export function BadgeBuilder({ initialCode }: { initialCode: string }) {
         <div className="badge-profile-url"><span>Profile destination</span><code>{profileUrl}</code></div>
         <div className="badge-copy-actions"><button type="button" disabled={!normalizedCode} onClick={() => void copy(signatureHtml, "Email-signature HTML copied.")}>Copy email-signature HTML</button><button type="button" disabled={!normalizedCode} onClick={() => void copy(profileUrl, "Profile link copied.")}>Copy profile link</button></div>
         <p aria-live="polite">{message}</p>
-        <div className="badge-downloads"><span>Official artwork</span><a href="/brand/tecrid-profile-badge.png" download>PNG for email ↓</a><a href="/brand/tecrid-profile-badge.svg" download>SVG for web or print ↓</a><a href="/brand/tecrid-id.svg" download>Roundel SVG ↓</a></div>
+        <div className="badge-downloads"><span>Official artwork</span><a href="/brand/tecrid-profile-badge.png" download>PNG for email</a><a href="/brand/tecrid-profile-badge.svg" download>SVG for web or print</a><a href="/brand/tecrid-id.svg" download>Roundel SVG</a></div>
       </div>
     </section>
   );

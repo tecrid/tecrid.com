@@ -62,7 +62,7 @@ export default async function PublicDisclosurePage({ params }: PageProps) {
 
         <div className="atlas-provenance-register atlas-disclosure-provenance">
           <div><span>Source SHA-256</span><code>{record.batch.sourceSha256}</code></div>
-          <div><span>Public JSON</span><a href={`/api/public/disclosures/${record.organization.slug}/${record.batch.id}`}>Open machine-readable record ↗</a></div>
+          <div><span>Public JSON</span><a href={`/api/public/disclosures/${record.organization.slug}/${record.batch.id}`}>Open machine-readable record</a></div>
           <div><span>Published</span><strong>{record.batch.publishedAt ? new Date(record.batch.publishedAt).toLocaleDateString() : "Unavailable"}</strong></div>
         </div>
 

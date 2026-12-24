@@ -34,7 +34,7 @@ export default async function JoinSuccessPage() {
         <p className="atlas-kicker">Stripe checkout complete</p>
         <h1>{active ? "Your founding launch is active." : "Now attach the work to your organization."}</h1>
         <p>{active ? "The membership is attached to your TECRID workspace. Define the first product, report set, laboratories, and target outcome now." : "Use the same identity and organization email used at checkout. A signed Stripe event activates the workspace; this return page alone never grants paid access."}</p>
-        <a className="atlas-button" href={nextHref}>{nextLabel} <span>→</span></a>
+        <a className="atlas-button" href={nextHref}>{nextLabel}</a>
         <small>Issuer verification remains a separate ICS standards review and is never purchased through membership.</small>
       </PageHero>
       <section className="atlas-post-checkout-sequence">

@@ -89,13 +89,13 @@ export default async function RecordPage({ params }: PageProps) {
         {issuer.issuerStatus === "suspended" || issuer.issuerStatus === "revoked" ? <div className="atlas-review-boundary"><strong>Issuing laboratory is {issuer.issuerStatus}.</strong><span>This TECRID still resolves. The laboratory cannot mint another record while it is {issuer.issuerStatus}.</span></div> : null}
         <div className="atlas-public-record-summary">
           <article><span>Sample</span><strong>{credential.sampleName}</strong><small>{credential.productSku ? `${credential.productSku} · ` : ""}{credential.lotNumber || "No lot supplied"}</small></article>
-          <article><span>Issued by</span><strong><a href={`/issuers/${encodeURIComponent(issuer.issuerCode)}`}>{issuer.name} ↗</a></strong><small>{issuer.issuerCode} · {issuer.issuerStatus.replaceAll("_", " ")}</small></article>
+          <article><span>Issued by</span><strong><a href={`/issuers/${encodeURIComponent(issuer.issuerCode)}`}>{issuer.name}</a></strong><small>{issuer.issuerCode} · {issuer.issuerStatus.replaceAll("_", " ")}</small></article>
           <article><span>Method</span><strong>{credential.method || "As reported by issuer"}</strong><small>{credential.matrix || "Matrix not supplied"}</small></article>
         </div>
         {resultsControlled ? (
           <div className="atlas-controlled-results-gate">
             <div><p className="atlas-kicker">Controlled findings</p><h2>The TECRID resolves. Its analytical values require a grant.</h2></div>
-            <div><p>The issuer, status, fingerprint, and version history remain publicly verifiable. The brand or ingredient supplier controls which named organizations receive the findings for this SKU.</p><a href="/dashboard/evidence-routing">Open evidence routing →</a></div>
+            <div><p>The issuer, status, fingerprint, and version history remain publicly verifiable. The brand or ingredient supplier controls which named organizations receive the findings for this SKU.</p><a href="/dashboard/evidence-routing">Open evidence routing</a></div>
           </div>
         ) : (
           <div className="atlas-public-results">
@@ -115,10 +115,10 @@ export default async function RecordPage({ params }: PageProps) {
           </div>
         )}
         <div className="atlas-provenance-register">
-          <div><span>Issuer identity</span><strong><a href={`/issuers/${encodeURIComponent(issuer.issuerCode)}`}>{issuer.name} ↗</a></strong><small>TECRID issuer code {issuer.issuerCode}</small></div>
+          <div><span>Issuer identity</span><strong><a href={`/issuers/${encodeURIComponent(issuer.issuerCode)}`}>{issuer.name}</a></strong><small>TECRID issuer code {issuer.issuerCode}</small></div>
           <div><span>Record fingerprint</span><code>{publicDocument.integrity.fingerprint ? `sha256:${publicDocument.integrity.fingerprint}` : resultsControlled ? "Not published" : "Not recorded"}</code><small>{resultsControlled ? "The fingerprint commits to withheld findings, so it stays with the granted record." : integrity.fingerprintValid ? "Recomputed from the canonical current version" : integrity.fingerprintRecorded ? "Recorded but not validated against a canonical version" : "This record has no fingerprint"}</small></div>
           <div><span>Issuer proof</span><strong>{integrity.issuerSignatureVerified ? `${credential.signatureAlgorithm} verified` : "Not present"}</strong><small>{resultsControlled ? "TECRID checked the signature. The signature itself is withheld with the findings." : integrity.issuerSignatureVerified ? `Key ${credential.issuerKeyId}` : "A fingerprint alone does not prove laboratory key control"}</small></div>
-          <div><span>Machine access</span><a href={`/api/v1/credentials/${encodeURIComponent(credential.identifier)}`}>Open JSON endpoint ↗</a><small>{resultsControlled ? "Public integrity envelope; findings and signed payload withheld" : "Includes exact signed payload, signature, reviewed public key, and live verification state"}</small></div>
+          <div><span>Machine access</span><a href={`/api/v1/credentials/${encodeURIComponent(credential.identifier)}`}>Open JSON endpoint</a><small>{resultsControlled ? "Public integrity envelope; findings and signed payload withheld" : "Includes exact signed payload, signature, reviewed public key, and live verification state"}</small></div>
         </div>
         {credential.sourceDocumentHash ? (
           <div className="atlas-source-document-register">
@@ -173,7 +173,7 @@ function ReservedRecordPage({ reservation }: { reservation: NonNullable<Awaited<
       <section className="atlas-public-record-shell">
         <div className="atlas-record-integrity-bar atlas-status-bar-draft"><span><i /> No analytical credential or issuer signature has been accepted</span><span>Status: {expired ? "expired" : reservation.status}</span></div>
         <div className="atlas-public-record-summary">
-          <article><span>Reserved by</span><strong><a href={`/issuers/${encodeURIComponent(reservation.laboratory.code)}`}>{reservation.laboratory.name} ↗</a></strong><small>{reservation.laboratory.code} · {reservation.laboratory.status.replaceAll("_", " ")}</small></article>
+          <article><span>Reserved by</span><strong><a href={`/issuers/${encodeURIComponent(reservation.laboratory.code)}`}>{reservation.laboratory.name}</a></strong><small>{reservation.laboratory.code} · {reservation.laboratory.status.replaceAll("_", " ")}</small></article>
           <article><span>Production authority</span><strong>Not yet established</strong><small>Final PDF fingerprint and laboratory signature pending</small></article>
           <article><span>Reservation expires</span><strong>{new Date(reservation.expiresAt).toLocaleDateString("en", { dateStyle: "long", timeZone: "UTC" })}</strong><small>A new TECRID is required after expiry</small></article>
         </div>

@@ -22,7 +22,7 @@ const questions = [
     question: "How does TECRID stop fake laboratories minting evidence for VLE?",
     answer: "Only an approved issuer can sign a canonical, sample-bound evidence record. TECRID records are revocable, and VLE requires TECRID-linked evidence: qualification fails closed when the evidence is mismatched, revoked, expired, or unverifiable. A website, emailed PDF, or COA alone is not TECRID and cannot create an eligible VLE lot.",
     href: "/for-laboratories",
-    linkLabel: "Review the laboratory issuer path →",
+    linkLabel: "Review the laboratory issuer path",
   },
   {
     question: "Can payment buy credibility or issuer approval?",
@@ -36,7 +36,7 @@ const questions = [
     question: "Where are VLE sampling and diligence questions answered?",
     answer: "Questions about VLE diligence, who selected the sampler, who paid, and VLE procedures belong in the VLE record and governance materials. TECRID authenticates the linked laboratory evidence; it does not supply those VLE facts.",
     href: "https://vle.exchange/faq",
-    linkLabel: "Read the VLE FAQ →",
+    linkLabel: "Read the VLE FAQ",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function FaqPage() {
           <p className="atlas-kicker">TECRID FAQ</p>
           <h1>Short answers.<br />Hard boundaries.</h1>
           <p className="atlas-explainer-definition">{TECRID_DEFINITION}</p><p><strong>TECRID authenticates laboratory evidence.</strong> It does not turn a detached document into an issued record, sell credibility, or certify that a product is safe.</p>
-          <div className="atlas-explainer-actions"><a className="atlas-button" href="/laboratory-go-time">Laboratory go-time →</a><a className="atlas-explainer-text-link" href="/join">Join the free core →</a></div>
+          <div className="atlas-explainer-actions"><a className="atlas-button" href="/laboratory-go-time">Laboratory go-time</a><a className="atlas-explainer-text-link" href="/join">Join the free core</a></div>
         </div>
         <aside aria-label="TECRID trust boundaries">
           <div><span>Authenticates</span><strong>Evidence provenance</strong></div>
@@ -93,7 +93,7 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <section className="atlas-explainer-cta"><div><p className="atlas-kicker">Independent sampling and diligence</p><h2>VLE questions<br />stay with VLE.</h2></div><a className="atlas-button" href="https://vle.exchange/faq">Open the VLE FAQ →</a></section>
+      <section className="atlas-explainer-cta"><div><p className="atlas-kicker">Independent sampling and diligence</p><h2>VLE questions<br />stay with VLE.</h2></div><a className="atlas-button" href="https://vle.exchange/faq">Open the VLE FAQ</a></section>
 
     </PublicPage>
   );

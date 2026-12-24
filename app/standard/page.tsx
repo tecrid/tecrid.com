@@ -97,11 +97,11 @@ export default function StandardPage() {
           <div><dt>Requires ICS operation</dt><dd>Identity review, scope decisions, signing-key control verification, suspensions, appeals, and governance publication.</dd></div>
           <div><dt>Not yet claimed</dt><dd>W3C Verifiable Credential conformance, regulatory recognition, universal LIMS interoperability, supplier declarations, custody linking, automated authenticity comparisons, or fitness for any safety decision.</dd></div>
         </dl>
-        <p><a href={TECRID_SPECIFICATION_REPOSITORY_URL} target="_blank" rel="noreferrer">Open the versioned specification, JSON Schemas, and example records ↗</a></p>
-        <p><a href={TECRID_SPECIFICATION_DOI_URL} target="_blank" rel="noreferrer">Cite release v0.1.0 · doi:{TECRID_SPECIFICATION_DOI} ↗</a></p>
-        <p><a href={TECRID_SPECIFICATION_CONCEPT_DOI_URL} target="_blank" rel="noreferrer">Reference all versions · concept doi:{TECRID_SPECIFICATION_CONCEPT_DOI} ↗</a></p>
+        <p><a href={TECRID_SPECIFICATION_REPOSITORY_URL} target="_blank" rel="noreferrer">Open the versioned specification, JSON Schemas, and example records</a></p>
+        <p><a href={TECRID_SPECIFICATION_DOI_URL} target="_blank" rel="noreferrer">Cite release v0.1.0 · doi:{TECRID_SPECIFICATION_DOI}</a></p>
+        <p><a href={TECRID_SPECIFICATION_CONCEPT_DOI_URL} target="_blank" rel="noreferrer">Reference all versions · concept doi:{TECRID_SPECIFICATION_CONCEPT_DOI}</a></p>
       </section>
-      <section className="atlas-why-cta"><div><p className="atlas-kicker">Build against the draft</p><h2>Canonicalize. Sign. Issue. Resolve.</h2></div><a href="/developers">Read the API <span aria-hidden="true">↗</span></a></section>
+      <section className="atlas-why-cta"><div><p className="atlas-kicker">Build against the draft</p><h2>Canonicalize. Sign. Issue. Resolve.</h2></div><a href="/developers">Read the API</a></section>
 
     </PublicPage>
   );

@@ -115,10 +115,10 @@ test("renders the Blue Atlas homepage and omits editor UI for anonymous visitors
   const copy = hero.querySelector(".atlas-hero-copy");
   assert.ok(copy);
   assert.equal(copy.querySelectorAll("h1").length, 1);
-  assert.equal(copy.querySelector("h1").textContent, "Lab results you can trace back to the issuing laboratory");
+  assert.equal(copy.querySelector("h1").textContent, "Evidence.Without guesswork.");
   assert.ok(copy.querySelector(".atlas-lookup input#lookup-home[required]"));
   assert.equal(copy.querySelector(".atlas-lookup button[type=submit]")?.getAttribute("aria-label"), "Look up record");
-  assert.equal(copy.querySelector(".atlas-kicker")?.textContent, "An open and free initiative of ICS");
+  assert.equal(copy.querySelector(".atlas-kicker")?.textContent, "AN OPEN AND FREE INITIATIVE OF ICS");
   assert.doesNotMatch(copy.textContent, /Free\. Run by ICS\./);
   assert.equal(copy.querySelector(".atlas-lookup").nextElementSibling.className, "atlas-sample-link");
   assert.equal(dom.window.document.querySelector('.atlas-header .atlas-brand a[href="https://contaminantstandards.com"]'), null);
@@ -154,7 +154,7 @@ test("renders the TECRID public product", async () => {
   assert.match(html, /aria-label="TECRID home"/);
   assert.match(html, /A TECRID is a free digital receipt for a lab test result/);
   assert.match(html, /Test evidence/);
-  assert.match(html, /How each role uses TECRID/);
+  assert.match(html, /Different roles/);
   assert.match(html, /TECRID/);
   assert.match(html, /Illustrative record · fictional data/);
   assert.match(html, /Look up a TECRID/);
@@ -194,7 +194,7 @@ test("publishes focused search-intent pages, the laboratory go-time pack, and ag
   ]);
   assert.match(home, /persistent identifier and verification record for laboratory reports/i);
   assert.match(home, /A TECRID is a free digital receipt for a lab test result/i);
-  assert.match(home, /How each role uses TECRID/);
+  assert.match(home, /Different roles/);
   assert.doesNotMatch(home, /Founding laboratory pilot|Explore VLE QUALIFIED|Apply for HMTc certification|vle\.exchange\/for-suppliers/);
   assert.match(labs, /Stop answering the same report question twice/);
   assert.match(labs, /laboratory report verification/i);

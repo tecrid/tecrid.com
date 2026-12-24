@@ -67,7 +67,7 @@ export function SharingClient({ organization, codes, redemptions, invitations, p
   }
 
   return <div className="sharing-shell">
-    <section className="sharing-rule"><p>{message}</p><Link href="/participants">Browse public participants →</Link></section>
+    <section className="sharing-rule"><p>{message}</p><Link href="/participants">Browse public participants</Link></section>
 
     <section className="sharing-action-grid">
       <form className="sharing-form" onSubmit={(event) => void submit(event, "/api/evidence-sharing/codes")}>
@@ -78,7 +78,7 @@ export function SharingClient({ organization, codes, redemptions, invitations, p
         {!portfolio ? <label>SKUs or TECRIDs <span>one per line or comma-separated</span><textarea name="scopeValues" rows={3} placeholder="CACAO-12OZ&#10;CACAO-2LB" required /></label> : <label className="sharing-confirm"><input type="checkbox" name="confirmPortfolio" value="yes" required /><span>I understand this includes every current TECRID receipt in this workspace. The code expires in no more than 30 days.</span></label>}
         <label>Analytes <span>used only for selected-analyte access</span><input name="analytes" defaultValue="Lead, Cadmium, Arsenic, Mercury" /></label>
         <label>Expires in days<input name="expiresInDays" type="number" min="1" max={portfolio ? 30 : 90} defaultValue="14" /></label>
-        <button className="button-dark" type="submit" disabled={busy || !controller}>{controller ? "Create one-time code →" : "Controller workspace required"}</button>
+        <button className="button-dark" type="submit" disabled={busy || !controller}>{controller ? "Create one-time code" : "Controller workspace required"}</button>
         {newCode ? <div className="sharing-secret"><span>Shown once</span><strong>{newCode.recipient}</strong><code>{newCode.plainTextCode}</code><small>Expires {new Date(newCode.expiresAt).toLocaleDateString()}</small><button type="button" onClick={() => void navigator.clipboard.writeText(newCode.plainTextCode)}>Copy code</button></div> : null}
       </form>
 
@@ -87,7 +87,7 @@ export function SharingClient({ organization, codes, redemptions, invitations, p
           <div><p className="section-kicker light">For certifiers, retailers, and government</p><h2>Redeem evidence without uploading PDFs.</h2><p>{recipient ? `Codes addressed to ${organization.name} resolve into a frozen structured package and receipt.` : "A recipient workspace redeems the code provided by the brand or supplier."}</p></div>
           <input type="hidden" name="recipientOrganizationCode" value={organization.code} />
           <label>TECRID share code<input name="code" type="password" autoComplete="off" placeholder="tec_share_…" required /></label>
-          <button className="button-mint" type="submit" disabled={busy || !recipient}>{recipient ? "Redeem package →" : "Recipient workspace required"}</button>
+          <button className="button-mint" type="submit" disabled={busy || !recipient}>{recipient ? "Redeem package" : "Recipient workspace required"}</button>
         </form>
 
         <form className="sharing-form sharing-invite" onSubmit={(event) => void submit(event, "/api/laboratory-invitations")}>
@@ -95,8 +95,8 @@ export function SharingClient({ organization, codes, redemptions, invitations, p
           <div className="form-pair"><label>Laboratory name<input name="laboratoryName" required /></label><label>Laboratory email<input name="laboratoryEmail" type="email" required /></label></div>
           <label>Relevant SKUs<input name="productSkus" placeholder="CACAO-12OZ, CACAO-2LB" /></label>
           <label>Message<textarea name="message" rows={3} defaultValue={`${organization.name} would like future laboratory reports delivered as laboratory-issued TECRIDs.`} /></label>
-          <button type="submit" disabled={busy || !controller}>{controller ? "Prepare email →" : "Controller workspace required"}</button>
-          {mailto ? <a className="button-dark sharing-mailto" href={mailto}>Review in email app →</a> : null}
+          <button type="submit" disabled={busy || !controller}>{controller ? "Prepare email" : "Controller workspace required"}</button>
+          {mailto ? <a className="button-dark sharing-mailto" href={mailto}>Review in email app</a> : null}
         </form>
       </div>
     </section>
@@ -112,14 +112,14 @@ export function SharingClient({ organization, codes, redemptions, invitations, p
         <div className="form-pair"><label>Public name<input name="displayName" defaultValue={profile?.displayName ?? organization.name} required /></label><label>Website<input name="website" type="url" defaultValue={profile?.website ?? organization.website ?? ""} /></label></div>
         <label>Public description<textarea name="summary" rows={3} defaultValue={profile?.summary ?? ""} /></label>
         <label className="sharing-confirm"><input type="checkbox" name="isPublic" defaultChecked={profile?.isPublic ?? false} /><span>List this organization in the public TECRID participant directory.</span></label>
-        <button type="submit" disabled={busy}>Save directory preference →</button>
+        <button type="submit" disabled={busy}>Save directory preference</button>
       </form>
       <div className="sharing-profile-card">
         <p className="section-kicker light">Portable organization profile</p>
         <h2>Put TECRID in your signature.</h2>
         <p>{profile?.isPublic ? "Your public profile is ready to receive visitors from email signatures, proposals, and your website." : "Publish the optional participant profile before using the badge. Private evidence remains private."}</p>
         <a className="sharing-badge-preview" href={profile?.isPublic ? profileUrl : "/badge"}><img src="/brand/tecrid-profile-badge.svg" width="224" height="52" alt="View TECRID profile" /></a>
-        {profile?.isPublic ? <><code>{profileUrl}</code><button type="button" onClick={() => void copyBadge()}>Copy email-signature HTML →</button><a href={`/badge?code=${encodeURIComponent(organization.code)}`}>Badge downloads and instructions →</a></> : <a href="#directory-profile">Publish your profile above →</a>}
+        {profile?.isPublic ? <><code>{profileUrl}</code><button type="button" onClick={() => void copyBadge()}>Copy email-signature HTML</button><a href={`/badge?code=${encodeURIComponent(organization.code)}`}>Badge downloads and instructions</a></> : <a href="#directory-profile">Publish your profile above</a>}
       </div>
       <div className="sharing-invitation-history"><p className="section-kicker light">Prepared lab requests</p><h2>Adoption history</h2>{invitations.length ? invitations.map((invite) => <article key={invite.id}><strong>{invite.laboratoryName}</strong><span>{invite.laboratoryEmail}</span><small>{invite.skus.join(", ") || "No SKU limit"} · {new Date(invite.createdAt).toLocaleDateString()}</small></article>) : <p>No laboratory invitation drafts yet.</p>}</div>
     </section>

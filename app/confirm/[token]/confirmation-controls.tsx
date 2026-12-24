@@ -165,7 +165,7 @@ export function LegacyConfirmationControls({
       <section className="confirmation-action-panel issued-confirmation-panel">
         <p className="section-kicker">Confirmation complete</p>
         <h2>Laboratory-signed TECRID issued.</h2>
-        <a className="button-dark" href={`/records/${encodeURIComponent(issuedCredentialIdentifier || "")}`}>Resolve public record →</a>
+        <a className="button-dark" href={`/records/${encodeURIComponent(issuedCredentialIdentifier || "")}`}>Resolve public record</a>
       </section>
     );
   }
@@ -178,7 +178,7 @@ export function LegacyConfirmationControls({
         {!isInvitedEmail ? <div className="review-boundary"><strong>Email mismatch.</strong><span>This request is restricted to the invited laboratory email.</span></div> : null}
         {organizationType !== "laboratory" ? <div className="review-boundary"><strong>Laboratory workspace required.</strong><span>Your current account is not registered as a laboratory organization. No claim or issuer authority has been granted.</span></div> : null}
         <div className="confirmation-button-row">
-          <button className="button-dark" type="button" disabled={pending || !isInvitedEmail || organizationType !== "laboratory"} onClick={() => action("claim")}>Claim for laboratory review →</button>
+          <button className="button-dark" type="button" disabled={pending || !isInvitedEmail || organizationType !== "laboratory"} onClick={() => action("claim")}>Claim for laboratory review</button>
           <button className="decline-button" type="button" disabled={pending || !isInvitedEmail || !note} onClick={() => action("decline", note)}>Decline request</button>
         </div>
         <label className="decision-note">Reason if declining<textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} /></label>
@@ -202,7 +202,7 @@ export function LegacyConfirmationControls({
         <p className="section-kicker">Gate 2 · issuer verification</p>
         <h2>The report is claimed, but issuance remains locked.</h2>
         <p>ICS must verify the laboratory identity, scope, accreditation evidence, responsible contact, and signing key. Payment cannot determine this decision.</p>
-        <a className="button-dark" href="/dashboard">Open issuer application →</a>
+        <a className="button-dark" href="/dashboard">Open issuer application</a>
       </section>
     );
   }
@@ -217,7 +217,7 @@ export function LegacyConfirmationControls({
         <label>Key passphrase<input type="password" autoComplete="current-password" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} /></label>
       </div>
       <label className="attestation-check"><input type="checkbox" checked={publicDisclosureAuthorized} onChange={event => setPublicDisclosureAuthorized(event.target.checked)} /><span>I reviewed the original report and am authorized to publish these findings, sample and lot details publicly. The original PDF stays private. If disclosure must be restricted, stop and use the controlled routing workflow.</span></label>
-      <button className="button-dark" type="button" disabled={pending || !keyFile || !passphrase || !publicDisclosureAuthorized} onClick={signAndIssue}>{pending ? "Working…" : "Confirm, sign, and issue TECRID →"}</button>
+      <button className="button-dark" type="button" disabled={pending || !keyFile || !passphrase || !publicDisclosureAuthorized} onClick={signAndIssue}>{pending ? "Working…" : "Confirm, sign, and issue TECRID"}</button>
       <div className="discrepancy-control">
         <label className="decision-note">If anything differs, describe it<textarea value={note} onChange={(event) => setNote(event.target.value)} rows={3} placeholder="The tested date, unit, qualifier, sample identity, or another field differs from our canonical record." /></label>
         <button type="button" disabled={pending || !note} onClick={() => action("discrepancy", note)}>Flag discrepancy and lock issuance</button>

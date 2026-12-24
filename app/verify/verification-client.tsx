@@ -112,7 +112,7 @@ export function VerificationClient({ sampleTecrid, sampleFingerprint }: { sample
             <div><dt>Sample</dt><dd>{result.record?.subject?.sampleName || "Not provided"}</dd></div>
             <div><dt>Production authority</dt><dd>{result.productionAuthority ? "Yes" : "No"}</dd></div>
           </dl>
-          <div className="verification-result-actions"><a href={`/verification/receipts/${encodeURIComponent(result.receiptId)}`}>Open verification receipt →</a>{result.record?.links?.human ? <a href={result.record.links.human}>Open public record ↗</a> : null}</div>
+          <div className="verification-result-actions"><a href={`/verification/receipts/${encodeURIComponent(result.receiptId)}`}>Open verification receipt</a>{result.record?.links?.human ? <a href={result.record.links.human}>Open public record</a> : null}</div>
         </article>
       ) : null}
     </section>

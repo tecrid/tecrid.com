@@ -142,12 +142,12 @@ export default function DevelopersPage() {
         <p className="atlas-kicker">TECRID API · v1</p>
         <h1>Canonicalize. Sign.<br />Issue. Resolve.</h1>
         <p>The documented routes below are implemented. Public issuance is rejected unless the payload verifies against the ICS-reviewed Ed25519 key for that laboratory.</p>
-        <div className="atlas-api-status"><i /> Live service check <a href="/api/v1/health">Open health JSON ↗</a></div>
+        <div className="atlas-api-status"><i /> Live service check <a href="/api/v1/health">Open health JSON</a></div>
       </PageHero>
 
       <section className="atlas-api-agent-onboarding" id="agent-setup">
         <div><p className="atlas-kicker">Fastest implementation path</p><h2>Open the repository. Type <code>integrate</code>.</h2><p>The checked-in Codex and Claude Code instructions inspect the target stack, create a secret-free setup outline, implement the smallest compatible connection, run tests, and leave a durable integration report. People retain control of identity, credentials, disclosure, deployment, and production writes.</p></div>
-        <div><a className="atlas-button" href="/integrate">Read the four-step setup →</a><a href="https://github.com/tecrid/tecrid-connect" target="_blank" rel="noreferrer">Open TECRID Connect on GitHub ↗</a><a href="/downloads/tecrid-connect.zip" download>Download the current ZIP ↓</a></div>
+        <div><a className="atlas-button" href="/integrate">Read the four-step setup</a><a href="https://github.com/tecrid/tecrid-connect" target="_blank" rel="noreferrer">Open TECRID Connect on GitHub</a><a href="/downloads/tecrid-connect.zip" download>Download the current ZIP</a></div>
       </section>
 
       <section className="atlas-api-layout">
@@ -171,7 +171,7 @@ export default function DevelopersPage() {
           <a href="#insights">Portfolio insights</a>
           <a href="#connectors">LIMS connector profiles</a>
           <a href="#errors">Errors</a>
-          <a className="atlas-button" href="/dashboard#api-keys">Create an API key →</a>
+          <a className="atlas-button" href="/dashboard#api-keys">Create an API key</a>
         </aside>
         <div className="atlas-api-docs">
           <section id="authentication">
@@ -394,12 +394,12 @@ done`}</code></pre>
             <p className="atlas-doc-index">11 / CONNECTOR PROFILES</p>
             <h2>Start with a report-release hook, not a LIMS replacement.</h2>
             <p>The TECRID Connect starter includes configuration profiles for LabWare, LabVantage, and STARLIMS plus generic JSON and CSV. These profiles map each system&apos;s release event and report-template fields to the same reserve/finalize protocol. They are implementation starters, not vendor-certified integrations.</p>
-            <p><a className="atlas-button" href="https://github.com/tecrid/tecrid-connect">Open the public TECRID Connect repository ↗</a></p>
-            <p><a href="https://github.com/tecrid/tecrid-specification" target="_blank" rel="noreferrer">Read the versioned TECRID specification and JSON Schemas ↗</a></p>
-            <p><a href="https://doi.org/10.5281/zenodo.22232196" target="_blank" rel="noreferrer">Cite the TECRID Specification v0.1.0 on Zenodo ↗</a></p>
-            <p><a href="https://doi.org/10.5281/zenodo.22232195" target="_blank" rel="noreferrer">Reference the TECRID Specification across all versions ↗</a></p>
+            <p><a className="atlas-button" href="https://github.com/tecrid/tecrid-connect">Open the public TECRID Connect repository</a></p>
+            <p><a href="https://github.com/tecrid/tecrid-specification" target="_blank" rel="noreferrer">Read the versioned TECRID specification and JSON Schemas</a></p>
+            <p><a href="https://doi.org/10.5281/zenodo.22232196" target="_blank" rel="noreferrer">Cite the TECRID Specification v0.1.0 on Zenodo</a></p>
+            <p><a href="https://doi.org/10.5281/zenodo.22232195" target="_blank" rel="noreferrer">Reference the TECRID Specification across all versions</a></p>
             <p>The repository is the canonical starting point for labs, brands, suppliers, retailers, and certification programs. It includes role-specific setup, report reservation and finalization examples, connector profiles, signing utilities, and deployment-safe environment guidance. A versioned ZIP remains available for offline review.</p>
-            <p><a href="/downloads/tecrid-connect.zip">Download the current ZIP snapshot →</a></p>
+            <p><a href="/downloads/tecrid-connect.zip">Download the current ZIP snapshot</a></p>
             <p>Outbound email is not yet a production claim. In-product notifications and controller receipts are live; email delivery still requires a configured sending provider and deliverability controls.</p>
           </section>
           <section id="errors">

@@ -19,12 +19,12 @@ describe("ProfileSettingsForm", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<ProfileSettingsForm organization={organization} profile={publicProfile} />);
 
-    assert.equal(screen.getByRole("link", { name: "View public profile ↗" }).getAttribute("href"), "https://tecrid.com/participants/LAB%20%2F%201");
+    assert.equal(screen.getByRole("link", { name: "View public profile" }).getAttribute("href"), "https://tecrid.com/participants/LAB%20%2F%201");
     fireEvent.click(screen.getByRole("checkbox", { name: /List this organization/i }));
-    fireEvent.submit(screen.getByRole("button", { name: "Save profile settings →" }).closest("form")!);
+    fireEvent.submit(screen.getByRole("button", { name: "Save profile settings" }).closest("form")!);
 
     await waitFor(() => assert.ok(screen.getByText("Private")));
-    assert.equal(screen.getByRole("link", { name: "View participant directory ↗" }).getAttribute("href"), "/participants");
+    assert.equal(screen.getByRole("link", { name: "View participant directory" }).getAttribute("href"), "/participants");
     const request = fetchMock.mock.calls[0][1] as RequestInit;
     assert.equal(JSON.parse(String(request.body)).isPublic, false);
   });
@@ -37,10 +37,10 @@ describe("ProfileSettingsForm", () => {
     assert.ok(screen.getByText(/does not publish TECRIDs or report findings/i));
     fireEvent.change(screen.getByRole("textbox", { name: "Public description" }), { target: { value: publicProfile.summary } });
     fireEvent.click(screen.getByRole("checkbox", { name: /List this organization/i }));
-    fireEvent.submit(screen.getByRole("button", { name: "Save profile settings →" }).closest("form")!);
+    fireEvent.submit(screen.getByRole("button", { name: "Save profile settings" }).closest("form")!);
 
     await waitFor(() => assert.ok(screen.getByText("Public")));
-    assert.equal(screen.getByRole("link", { name: "View public profile ↗" }).getAttribute("href"), "https://tecrid.com/participants/LAB%20%2F%201");
+    assert.equal(screen.getByRole("link", { name: "View public profile" }).getAttribute("href"), "https://tecrid.com/participants/LAB%20%2F%201");
   });
 
   it("adopts normalized saved fields for display and the next submission", async () => {
@@ -59,7 +59,7 @@ describe("ProfileSettingsForm", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Public organization name" }), { target: { value: "Normalized Laboratory with text the server removes" } });
     fireEvent.change(screen.getByRole("textbox", { name: "Website" }), { target: { value: "https://normalized.example/extra" } });
     fireEvent.change(screen.getByRole("textbox", { name: "Public description" }), { target: { value: "Normalized summary with text the server removes." } });
-    const form = screen.getByRole("button", { name: "Save profile settings →" }).closest("form")!;
+    const form = screen.getByRole("button", { name: "Save profile settings" }).closest("form")!;
     fireEvent.submit(form);
 
     await waitFor(() => assert.equal((screen.getByRole("textbox", { name: "Public organization name" }) as HTMLInputElement).value, normalized.displayName));
@@ -79,13 +79,13 @@ describe("ProfileSettingsForm", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<ProfileSettingsForm organization={organization} profile={publicProfile} />);
 
-    const form = screen.getByRole("button", { name: "Save profile settings →" }).closest("form")!;
+    const form = screen.getByRole("button", { name: "Save profile settings" }).closest("form")!;
     fireEvent.submit(form);
-    await waitFor(() => assert.equal(screen.getByRole("button", { name: "Save profile settings →" }).hasAttribute("disabled"), false));
+    await waitFor(() => assert.equal(screen.getByRole("button", { name: "Save profile settings" }).hasAttribute("disabled"), false));
     assert.ok(screen.getByText(/Check your connection and try again/i));
 
     fireEvent.submit(form);
-    await waitFor(() => assert.equal(screen.getByRole("button", { name: "Save profile settings →" }).hasAttribute("disabled"), false));
+    await waitFor(() => assert.equal(screen.getByRole("button", { name: "Save profile settings" }).hasAttribute("disabled"), false));
     assert.ok(screen.getByText("The profile could not be saved."));
     assert.equal(fetchMock.mock.calls.length, 2);
   });

@@ -30,7 +30,7 @@ export default async function IssuersPage() {
         {issuers.length ? (
           <div className="atlas-issuer-list">{issuers.map((issuer) => (
             <a key={issuer.issuerCode} href={`/issuers/${encodeURIComponent(issuer.issuerCode)}`}>
-              <span>{issuer.issuerCode}</span><strong>{issuer.name}</strong><small>{issuer.issuerKeyVerifiedAt ? `${issuer.issuerKeyAlgorithm} signing key reviewed` : "Issuance key pending"}</small><i aria-hidden="true">↗</i>
+              <span>{issuer.issuerCode}</span><strong>{issuer.name}</strong><small>{issuer.issuerKeyVerifiedAt ? `${issuer.issuerKeyAlgorithm} signing key reviewed` : "Issuance key pending"}</small>
             </a>
           ))}</div>
         ) : (

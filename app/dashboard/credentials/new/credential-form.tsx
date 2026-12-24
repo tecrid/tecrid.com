@@ -68,7 +68,7 @@ export function CredentialDraftForm() {
           <label>LOQ<input name="loqText" placeholder="10" /></label>
         </div>
       </fieldset>
-      <button className="button-dark" type="submit" disabled={pending}>{pending ? "Saving…" : "Save private draft →"}</button>
+      <button className="button-dark" type="submit" disabled={pending}>{pending ? "Saving…" : "Save private draft"}</button>
       {tecrid ? <p className="new-draft-id"><span>Draft TECRID</span><code>{tecrid}</code></p> : null}
       <p className="form-message" role="status">{message}</p>
     </form>

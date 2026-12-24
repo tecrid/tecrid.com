@@ -148,7 +148,7 @@ export function DisclosureOperationsClient({
       <section className="disclosure-import-panel">
         <div className="disclosure-panel-heading">
           <div><p className="section-kicker">Production-aggregate intake</p><h2>Import one structured laboratory file.</h2><p>The validation gate checks identity, dates, provenance, SHA-256, and lead, cadmium, arsenic, and mercury before anything can publish.</p></div>
-          <a className="button-outline" href="/templates/ab899-production-aggregate-template.csv" download>Download template ↓</a>
+          <a className="button-outline" href="/templates/ab899-production-aggregate-template.csv" download>Download template</a>
         </div>
         <div className="disclosure-import-controls">
           <input ref={fileRef} type="file" accept=".csv,text/csv" onChange={(event) => void selectFile(event.target.files?.[0])} />
@@ -171,7 +171,7 @@ export function DisclosureOperationsClient({
                 <div className="disclosure-row-state"><span className={`record-status record-${batch.status}`}>{batch.status.replaceAll("_", " ")}</span><small>{batch.labConfirmed ? "Laboratory confirmed" : "Brand-reported · lab confirmation pending"}</small></div>
                 <div><strong>{product.name}</strong><code>{product.sku} · {batch.batchCode}</code><small>{batch.laboratoryName} · {batch.labReportNumber}</small></div>
                 <div className="disclosure-row-action">
-                  {batch.status === "published" ? <a href={`/disclosures/${organization.slug}/${batch.id}`}>Open public record ↗</a> : <button type="button" onClick={() => void publish(batch.id)} disabled={publishing === batch.id}>{publishing === batch.id ? "Checking…" : "Publish disclosure"}</button>}
+                  {batch.status === "published" ? <a href={`/disclosures/${organization.slug}/${batch.id}`}>Open public record</a> : <button type="button" onClick={() => void publish(batch.id)} disabled={publishing === batch.id}>{publishing === batch.id ? "Checking…" : "Publish disclosure"}</button>}
                 </div>
               </article>
             )) : <div className="empty-state"><strong>No validated aggregates yet.</strong><p>Use the fictional sample to see one row advance and one row stop at the exception gate.</p></div>}
@@ -199,7 +199,7 @@ export function DisclosureOperationsClient({
         <div><span>04</span><strong>Retention clock</strong><small>Shelf life plus one month</small></div>
         <div><span>05</span><strong>TECRID link</strong><small>Only after laboratory confirmation</small></div>
       </section>
-      {counts.published ? <div className="disclosure-feed-actions operator"><span>Portfolio outputs are live</span><a href={`/api/public/disclosures/${organization.slug}`}>Open JSON feed ↗</a><a href={`/api/public/disclosures/${organization.slug}?format=csv`}>Download regulator-ready CSV ↓</a></div> : null}
+      {counts.published ? <div className="disclosure-feed-actions operator"><span>Portfolio outputs are live</span><a href={`/api/public/disclosures/${organization.slug}`}>Open JSON feed</a><a href={`/api/public/disclosures/${organization.slug}?format=csv`}>Download regulator-ready CSV</a></div> : null}
     </div>
   );
 }
