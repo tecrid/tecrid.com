@@ -11,7 +11,7 @@ export function ProductNav({ compact = false }: { compact?: boolean }) {
   if (hasWorkspace && pathname.startsWith("/dashboard")) return null;
   if (!pathname.startsWith("/dashboard")) return <div className="atlas"><Header compact={compact}/></div>;
   return <header className={`nav simple-nav ${compact ? "nav-compact" : ""}`}>
-    <a className="brand" href={signedIn ? "/dashboard" : "/"} aria-label="TECRID home"><img className="brand-mark" src="/icons/tecrid.svg" alt="" width="30" height="30" /><span className="brand-stack"><strong>TECRID</strong><small>Institute of Contaminant Standards</small></span></a>
+    <a className="brand" href={signedIn ? "/dashboard" : "/"} aria-label="TECRID home"><img className="brand-mark" src="/brand/tecrid-logo.png" alt="" width="30" height="30" /><span className="brand-stack"><strong>TECRID</strong><small>Institute of Contaminant Standards</small></span></a>
     <nav className="role-desktop-links" aria-label={signedIn ? "Workspace navigation" : "Primary navigation"}>{roleNavigation(role, signedIn).map(item => <a key={item.href} href={item.href} aria-current={isCurrentDestination(pathname, item.href) ? "page" : undefined}>{item.label}</a>)}</nav>
   </header>;
 }

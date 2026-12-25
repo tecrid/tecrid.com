@@ -16,7 +16,7 @@ const questions = [
   },
   {
     question: "How does a laboratory become a TECRID issuer?",
-    answer: "The path is request, sandbox keys, a test call, commercial approval from Karen and counsel, then production issuer credentials. The laboratory bar is ISO 17025 accreditation with scope fit for the evidence. Unpaid or $2,500 white-glove implementation support does not buy credibility or issuer status.",
+    answer: "The path is request, sandbox keys, a test call, commercial approval from Karen and counsel, then production issuer credentials. The laboratory bar is ISO 17025 accreditation with scope fit for the evidence. TECRID is free, and no payment of any kind buys credibility or issuer status.",
   },
   {
     question: "How does TECRID stop fake laboratories minting evidence for VLE?",
@@ -26,7 +26,7 @@ const questions = [
   },
   {
     question: "Can payment buy credibility or issuer approval?",
-    answer: "No. TECRID is free. Paid Founding Organization support covers optional white-glove workflow implementation only. Payment cannot approve a laboratory, strengthen a verification result, change record status, or purchase credibility.",
+    answer: "No. TECRID is free. Payment cannot approve a laboratory, strengthen a verification result, change record status, or purchase credibility.",
   },
   {
     question: "Who operates TECRID?",

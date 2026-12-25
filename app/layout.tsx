@@ -90,7 +90,7 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: { index: true, follow: true },
     icons: {
       icon: [
-        { url: "/icons/tecrid.svg", type: "image/svg+xml" },
+        { url: "/brand/tecrid-logo.png", type: "image/png" },
         { url: "/icons/tecrid-64.png", type: "image/png", sizes: "64x64" },
       ],
       apple: [{ url: "/icons/tecrid-180.png", type: "image/png", sizes: "180x180" }],
