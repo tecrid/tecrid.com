@@ -42,7 +42,7 @@ const questions = [
 
 export const metadata: Metadata = {
   title: "TECRID FAQ, Evidence authentication, governance and access",
-  description: "Direct answers about what TECRID authenticates, why a PDF or COA is not a TECRID, paid support, governance, laboratory onboarding and VLE diligence.",
+  description: "Direct answers about what TECRID authenticates, why a PDF or COA is not a TECRID, governance, laboratory onboarding and VLE diligence.",
   alternates: { canonical: canonicalUrl },
 };
 
@@ -81,7 +81,7 @@ export default function FaqPage() {
         <aside aria-label="TECRID trust boundaries">
           <div><span>Authenticates</span><strong>Evidence provenance</strong></div>
           <div><span>PDF or COA</span><strong>Source, not issuance</strong></div>
-          <div><span>Payment</span><strong>Workflow, not credibility</strong></div>
+          <div><span>Payment</span><strong>Never buys credibility</strong></div>
           <div><span>Safety claim</span><strong>Not provided by TECRID</strong></div>
         </aside>
       </PageHero>

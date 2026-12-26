@@ -2,7 +2,8 @@
 .role-desktop-links { display:flex; align-items:center; gap:28px; font-size:14px; }
 .role-desktop-links a { min-height:48px; display:flex; align-items:center; }
 .role-desktop-links a[aria-current="page"] { color:var(--blue); text-decoration:underline; text-underline-offset:8px; }
-.simple-footer { min-height:100px; align-items:center; font-size:12px; display:flex; justify-content:center; gap:28px; padding:32px 24px; }
+.simple-footer { min-height:100px; align-items:center; font-size:12px; display:flex; justify-content:center; gap:28px; padding:32px 24px; flex-wrap:wrap; }
+.simple-footer p { margin:0; color:#56708f; }
 .simple-footer a { min-height:44px; display:flex; align-items:center; }
 .role-picker { padding:64px max(24px,calc((100vw - 1220px)/2)); background:#f4f1e9; }
 .role-picker h2 { font-size:clamp(36px,5vw,58px); letter-spacing:-.04em; margin:12px 0 30px; }

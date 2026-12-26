@@ -125,7 +125,7 @@ export const demoRecords: DemoRecord[] = [
     matrix: "Processed food · Extracted oil fraction",
     method: "GC-FID fatty-acid profile + GC sterol profile \u2014 illustrative",
     declaration: "Supplier declaration: “100% refined avocado oil; no other oils.”",
-    custody: "Fictional supplier lot → fictional manufacturer receipt → retained sample → demonstration laboratory",
+    custody: "Fictional supplier lot, fictional manufacturer receipt, retained sample, demonstration laboratory",
     finding: "Illustrative profile inconsistent with authentic avocado oil",
     findingDetail: "The invented marker pattern is compatible with a substantial non-avocado vegetable-oil contribution. It does not identify a specific seed oil or implicate any real supplier, laboratory, or brand.",
     results: [

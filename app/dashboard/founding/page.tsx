@@ -6,7 +6,7 @@ import { FoundingLaunchForm } from "./founding-launch-form";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Founding launch, TECRID",
-  description: "Turn a TECRID Founding Organization membership into a defined evidence pilot.",
+  description: "Define a TECRID laboratory evidence pilot.",
   robots: { index: false, follow: false },
 };
 
@@ -19,13 +19,13 @@ export default async function FoundingLaunchPage() {
     <div className="product-page founding-launch-page">
 
       <header className="form-page-header">
-        <div><p className="section-kicker light">Founding Organization</p><h1>Your first 30 days.</h1><p>One defined pilot, an implementation queue, and a clear path to the first laboratory-confirmed TECRID.</p></div>
+        <div><p className="section-kicker light">Laboratory evidence pilot</p><h1>Your first 30 days.</h1><p>One defined pilot, an implementation queue, and a clear path to the first laboratory-confirmed TECRID.</p></div>
         <a href="/dashboard">Dashboard</a>
       </header>
       {!membership ? (
         <section className="missing-workspace"><h2>Create your organization workspace first.</h2><a className="button-dark" href="/dashboard">Create workspace</a></section>
       ) : membership.organization.plan !== "founding" ? (
-        <section className="missing-workspace"><h2>Founding onboarding begins after membership activation.</h2><p>TECRID is free.</p><a className="button-dark" href="/join">Review Founding Organization</a></section>
+        <section className="missing-workspace"><h2>Create your organization workspace first.</h2><p>TECRID is free.</p><a className="button-dark" href="/join">Join TECRID</a></section>
       ) : (
         <section className="founding-launch-shell">
           <div className="founding-delivery-strip" aria-label="Founding launch sequence">

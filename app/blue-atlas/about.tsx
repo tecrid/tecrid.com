@@ -19,7 +19,7 @@ export function AboutPage(){return <Shell className="atlas-definition-page">
     <p>This free cryptographic digital safety tag works like a digital serial number: check which lab signed the report, whether its numbers changed, and whether a newer version exists.</p>
     <div className="atlas-tag-proof">
       <article className="atlas-example-tag" aria-label="Example TECRID tag">
-        <div className="atlas-tag-heading"><img src="/brand/tecrid-logo.png" alt="" width="36" height="36"/><strong>TECRID</strong><span>Example · fictional data</span></div>
+        <div className="atlas-tag-heading"><img src="/icons/tecrid.svg" alt="" width="36" height="36"/><strong>TECRID</strong><span>Example · fictional data</span></div>
         <p className="atlas-tag-id">{SAMPLE_TECRID}</p>
         <dl><div><dt>Laboratory</dt><dd>{demoLaboratory.name}</dd></div><div><dt>Product</dt><dd>{example.report!.productName}</dd></div><div><dt>Report</dt><dd>{example.report!.reportNumber}</dd></div><div><dt>Lot</dt><dd>{example.lot}</dd></div><div><dt>Example result</dt><dd>{example.results[0].analyte}: {example.results[0].result} {example.results[0].unit}</dd></div><div><dt>Version</dt><dd>1 · demonstration</dd></div></dl>
         <div className="atlas-tag-fingerprint"><Icon name="fingerprint" size={25}/><div><span>Source PDF fingerprint</span><code>{SAMPLE_SOURCE_FINGERPRINT}</code></div></div>

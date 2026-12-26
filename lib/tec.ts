@@ -546,7 +546,7 @@ export async function submitFoundingOnboarding(
   const membership = await getOrganizationForUser(user.userId);
   if (!membership) throw new TecAuthorizationError("Create an organization workspace first.");
   if (membership.organization.plan !== "founding") {
-    throw new TecAuthorizationError("Founding onboarding requires an active Founding Organization membership.");
+    throw new TecAuthorizationError("Pilot onboarding requires an organization workspace.");
   }
 
   const contactName = normalizeText(input.contactName, 180);

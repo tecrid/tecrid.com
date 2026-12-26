@@ -7,41 +7,38 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Welcome to TECRID",
-  description: "Continue Founding Organization onboarding with TECRID.",
+  description: "Continue TECRID workspace setup. TECRID is free.",
 };
 
 export default async function JoinSuccessPage() {
   const user = await getChatGPTUser();
   const membership = user ? await getOrganizationForUser(user.userId) : null;
-  const active = membership?.organization.plan === "founding";
-  const nextHref = active
-    ? "/dashboard/founding"
+  const nextHref = membership
+    ? "/dashboard"
     : user
       ? "/dashboard"
       : chatGPTSignInPath("/join/success");
-  const nextLabel = active
-    ? "Start the founding launch brief"
-    : membership
-      ? "Open workspace and check activation"
-      : user
-        ? "Create your TECRID workspace"
-        : "Sign in with the checkout email";
+  const nextLabel = membership
+    ? "Open workspace"
+    : user
+      ? "Create your TECRID workspace"
+      : "Sign in with work email";
   return (
     <PublicPage className="atlas-success-page">
 
       <PageHero className="atlas-success-hero">
         <span className="atlas-success-seal">✓</span>
-        <p className="atlas-kicker">Stripe checkout complete</p>
-        <h1>{active ? "Your founding launch is active." : "Now attach the work to your organization."}</h1>
-        <p>{active ? "The membership is attached to your TECRID workspace. Define the first product, report set, laboratories, and target outcome now." : "Use the same identity and organization email used at checkout. A signed Stripe event activates the workspace; this return page alone never grants paid access."}</p>
+        <p className="atlas-kicker">TECRID is free</p>
+        <h1>Continue to your workspace.</h1>
+        <p>TECRID is a free, open cryptographic verification protocol and a free public check of laboratory records. Create or open your workspace to continue.</p>
         <a className="atlas-button" href={nextHref}>{nextLabel}</a>
-        <small>Issuer verification remains a separate ICS standards review and is never purchased through membership.</small>
+        <small>Issuer verification remains a separate ICS standards review. Payment cannot buy credibility or issuer status.</small>
       </PageHero>
       <section className="atlas-post-checkout-sequence">
-        <article className={user ? "atlas-complete" : ""}><span>01</span><div><strong>Identity</strong><p>{user ? `Signed in as ${user.email}` : "Sign in with the email used at Stripe checkout."}</p></div></article>
-        <article className={membership ? "atlas-complete" : ""}><span>02</span><div><strong>Organization</strong><p>{membership ? membership.organization.name : "Create the workspace that owns the subscription."}</p></div></article>
-        <article className={active ? "atlas-complete" : ""}><span>03</span><div><strong>Activation</strong><p>{active ? "Founding Organization is active." : "Stripe’s signed event is matched to the workspace."}</p></div></article>
-        <article><span>04</span><div><strong>First pilot</strong><p>Submit the launch brief, then upload the first private historical report.</p></div></article>
+        <article className={user ? "atlas-complete" : ""}><span>01</span><div><strong>Identity</strong><p>{user ? `Signed in as ${user.email}` : "Sign in with your work email."}</p></div></article>
+        <article className={membership ? "atlas-complete" : ""}><span>02</span><div><strong>Organization</strong><p>{membership ? membership.organization.name : "Create the workspace that will hold your records."}</p></div></article>
+        <article className={membership ? "atlas-complete" : ""}><span>03</span><div><strong>Workspace</strong><p>{membership ? "Your workspace is ready." : "Open the workspace after sign-in."}</p></div></article>
+        <article><span>04</span><div><strong>First records</strong><p>Add laboratory evidence, then share only what a recipient is permitted to receive.</p></div></article>
       </section>
 
     </PublicPage>

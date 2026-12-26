@@ -12,7 +12,7 @@ export function SampleLabClient({signedIn,signInUrl}:{signedIn:boolean;signInUrl
    const key=await crypto.subtle.generateKey("Ed25519",false,["sign","verify"]);
    const publicKeyJwk=await crypto.subtle.exportKey("jwk",key.publicKey);
    for(const report of sampleLabReports){
-    setMessage(`Testing report ${report.reportNumber}: prepare → sign → verify → save…`);
+    setMessage(`Testing report ${report.reportNumber}: prepare, sign, verify, save.`);
     const url=`/api/sandbox/lab/reports/${encodeURIComponent(report.testIdentifier)}`;
     const prepared=await fetch(url,{cache:"no-store"});const body=await prepared.json();
     if(!prepared.ok||!body.canonicalPayload)throw new Error(body.error||"Sign in to run your personal sample lab.");

@@ -7,7 +7,7 @@ export const metadata={title:"Sample laboratory · Kasandrinos integration, TECR
 export default async function SampleLabPage(){
  const user=await getChatGPTUser();
  return <PublicPage className="atlas-sample-lab-page">
- <PageHero className="atlas-form-page-header"><div><p className="atlas-kicker">Integration workspace · sample laboratory</p><h1>Eight reports.<br/>One integration to test.</h1><p>Prepare the Light Labs → Kasandrinos → VLE connection using the reports already in hand.</p></div><span className="atlas-workspace-code">Environment<strong>SANDBOX</strong></span></PageHero>
+ <PageHero className="atlas-form-page-header"><div><p className="atlas-kicker">Integration workspace · sample laboratory</p><h1>Eight reports.<br/>One integration to test.</h1><p>Prepare the Light Labs, Kasandrinos, and VLE connection using the reports already in hand.</p></div><span className="atlas-workspace-code">Environment<strong>SANDBOX</strong></span></PageHero>
  <section className="atlas-sample-lab-shell"><div className="atlas-sample-lab-boundary"><strong>Real source-report references. Test identifiers.</strong><p>These eight IDs resolve now and can be used in VLE’s test display. They are not lab-issued TECRIDs. Light Labs remains the source-report issuer; TECRID Sample Laboratory is the test signer. Production IDs remain pending until laboratory review and signing.</p></div>
  <section className="atlas-sample-lab-walkthrough" aria-labelledby="light-labs-flow"><p className="atlas-kicker">LIGHT LABS · START TO FINISH</p><h2 id="light-labs-flow">Your first test, step by step.</h2><ol>
  <li><strong>Sign in with work email.</strong> <a href="/sign-in?return_to=%2Fdashboard">Request a secure link</a> and open it within 20 minutes.</li>

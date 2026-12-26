@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers, cookies } from "next/headers";
-import { Geist, Geist_Mono } from "next/font/google";
+import "./fonts/local-fonts.css";
 import "./globals.css";
 import "./mobile.css";
 import "./notifications.css";
@@ -25,16 +25,6 @@ import {
   karenPerson,
   tecridService,
 } from "../lib/entity-graph";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const title = "TECRID | Verify a lab report";
 export const viewport: Viewport = {
@@ -90,7 +80,7 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: { index: true, follow: true },
     icons: {
       icon: [
-        { url: "/brand/tecrid-logo.png", type: "image/png" },
+        { url: "/icons/tecrid.svg", type: "image/svg+xml" },
         { url: "/icons/tecrid-64.png", type: "image/png", sizes: "64x64" },
       ],
       apple: [{ url: "/icons/tecrid-180.png", type: "image/png", sizes: "180x180" }],
@@ -123,9 +113,7 @@ export default async function RootLayout({
   const role = membership ? organizationRole(membership.organization.organizationType) : preference;
   return (
     <html lang="en" data-tecrid-design="blue-atlas">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteIdentity).replaceAll("<", "\\u003c") }} />
         <RoleProvider initialRole={role} signedIn={!!user} hasWorkspace={!!membership}><NotificationProvider>{children}<MobileNavigation /></NotificationProvider></RoleProvider>
       </body>

@@ -1,0 +1,5 @@
+These font files are redistributed under the SIL Open Font License, Version 1.1.
+
+DM Sans, Manrope, Geist, and Geist Mono are self-hosted from this origin so the site Content Security Policy can load them without requesting fonts.googleapis.com or fonts.gstatic.com.
+
+Copyright for each family remains with its authors. See https://scripts.sil.org/OFL for the license text.

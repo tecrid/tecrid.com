@@ -246,7 +246,42 @@ test("publishes a claim-narrow TECRID FAQ with the VLE diligence boundary", asyn
   assert.match(faq, /href="\/join"/);
   assert.match(faq, /"@type":"FAQPage"/);
   assert.doesNotMatch(faq, /registration (?:number|#)/i);
+  assert.doesNotMatch(faq, /\$2,500|white-glove|Founding Organization|paid support|Workflow, not credibility|implementation support/i);
+  assert.match(faq, /Never buys credibility/);
+  assert.match(faq, /TECRID is free, and no payment of any kind buys credibility or issuer status/);
+  assert.match(faq, /Institute of Contaminant Standards is a trade name of Paleo Certified, Inc\./);
+  assert.doesNotMatch(faq, /[↗→←↓]/);
+  assert.doesNotMatch(faq, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
   assert.match(sitemap, /https:\/\/tecrid\.com\/faq/);
+});
+
+test("serves self-hosted fonts under the existing CSP and keeps the trade-name footer", async () => {
+  const [homeResponse, faqResponse] = await Promise.all([render("/"), render("/faq")]);
+  assert.equal(homeResponse.status, 200);
+  assert.equal(faqResponse.status, 200);
+  const policy = homeResponse.headers.get("content-security-policy") || "";
+  assert.match(policy, /style-src 'self' 'unsafe-inline'/);
+  assert.match(policy, /font-src 'self'/);
+  for (const html of [await homeResponse.text(), await faqResponse.text()]) {
+    assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
+    assert.match(html, /Institute of Contaminant Standards is a trade name of Paleo Certified, Inc\./);
+    assert.doesNotMatch(html, /[↗→←↓]/);
+    assert.doesNotMatch(html, /\$2,500|white-glove|paid support|Workflow, not credibility/i);
+  }
+  const [atlasCss, localFonts, layout] = await Promise.all([
+    readFile(new URL("../app/blue-atlas/atlas.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/fonts/local-fonts.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+  ]);
+  assert.doesNotMatch(atlasCss, /fonts\.googleapis\.com/);
+  assert.match(localFonts, /\/fonts\/dm-sans-latin\.woff2/);
+  assert.match(localFonts, /\/fonts\/manrope-latin\.woff2/);
+  assert.match(localFonts, /\/fonts\/geist-latin\.woff2/);
+  assert.match(localFonts, /\/fonts\/geist-mono-latin\.woff2/);
+  assert.doesNotMatch(layout, /next\/font\/google/);
+  assert.match(layout, /local-fonts\.css/);
+  await access(new URL("../public/fonts/dm-sans-latin.woff2", import.meta.url));
+  await access(new URL("../public/fonts/geist-latin.woff2", import.meta.url));
 });
 
 test("locks laboratory approval behind evidence, key-control, and conformance gates", async () => {
@@ -956,7 +991,8 @@ test("publishes the exact earlier-attempts article with discovery and search met
   const expectedBlocks = originalBlocks.slice(1).flatMap(block =>
     block.startsWith("- ") ? block.split("\n").map(line => plain(line.slice(2))) : [plain(block.replace(/^## /, ""))]);
   const renderedBlocks = [...doc.querySelectorAll(".atlas-article-copy > p, .atlas-article-copy > h2, .atlas-article-sources > li")].map(el => el.textContent);
-  assert.deepEqual(renderedBlocks, expectedBlocks);
+  assert.equal(renderedBlocks.at(-1), "This page is general information, not legal advice.");
+  assert.deepEqual(renderedBlocks.slice(0, -1), expectedBlocks);
   const originalLinks = [...source.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].map(match => [match[1], match[2]]);
   assert.deepEqual([...doc.querySelectorAll(".atlas-article-copy a")].map(a => [a.textContent, a.getAttribute("href")]), originalLinks);
   assert.equal(doc.querySelectorAll(".atlas-article-sources li").length, 10);
