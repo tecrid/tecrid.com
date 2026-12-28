@@ -115,7 +115,9 @@ test("renders the Blue Atlas homepage and omits editor UI for anonymous visitors
   const copy = hero.querySelector(".atlas-hero-copy");
   assert.ok(copy);
   assert.equal(copy.querySelectorAll("h1").length, 1);
-  assert.equal(copy.querySelector("h1").textContent, "Evidence.Without guesswork.");
+  assert.equal(copy.querySelector("h1").textContent, "Permanent identifiersfor verifiedlab results.");
+  assert.equal(copy.querySelector("h1").innerHTML, "Permanent identifiers<br>for verified<br><span>lab results.</span>");
+  assert.equal(copy.querySelector(".atlas-kicker .atlas-dot"), null);
   assert.ok(copy.querySelector(".atlas-lookup input#lookup-home[required]"));
   assert.equal(copy.querySelector(".atlas-lookup button[type=submit]")?.getAttribute("aria-label"), "Look up record");
   assert.equal(copy.querySelector(".atlas-kicker")?.textContent, "AN OPEN AND FREE INITIATIVE OF ICS");
