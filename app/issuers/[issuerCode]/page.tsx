@@ -2,6 +2,7 @@ import { PublicPage, PageHero } from "../../blue-atlas/public-page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getIssuer } from "../../../lib/tec";
+import { PageStructuredData } from "../../structured-data";
 
 export const dynamic = "force-dynamic";
 type PageProps = { params: Promise<{ issuerCode: string }> };
@@ -29,7 +30,17 @@ export default async function IssuerPage({ params }: PageProps) {
         : "Applications, drafts, and organization accounts do not confer public issuer status.";
   return (
     <PublicPage className="atlas-issuer-page">
-
+      <PageStructuredData page={{
+        path: `/issuers/${encodeURIComponent(issuer.issuerCode)}`,
+        name: issuer.name,
+        description: `Public issuance status and reviewed scope for Test Evidence Credential issuer ${issuer.issuerCode}.`,
+        type: "WebPage",
+        crumbs: [
+          { name: "Home", path: "/" },
+          { name: "Verified issuers", path: "/issuers" },
+          { name: issuer.name, path: `/issuers/${encodeURIComponent(issuer.issuerCode)}` },
+        ],
+      }} />
       <PageHero className="atlas-record-page-hero atlas-issuer-record-hero">
         <div><p className="atlas-kicker">Verified issuers</p><h1>{issuer.name}</h1><p>Issuer code {issuer.issuerCode}</p></div>
         <span className={verified ? "atlas-public-verified" : "atlas-public-unverified"}><i /> {issuer.issuerStatus.replaceAll("_", " ")}</span>

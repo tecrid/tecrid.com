@@ -1,6 +1,7 @@
 import { PublicPage, PageHero } from "../blue-atlas/public-page";
 import {ProtectedResults} from "./protected-results";
 import {sampleLabReference, sampleLabReports} from "../../lib/sample-lab";
+import { PageStructuredData } from "../structured-data";
 
 function date(value:string){return new Date(`${value}T12:00:00Z`).toLocaleDateString("en-US",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});}
 export function SampleLabReferencePage({identifier}:{identifier:string}){
@@ -8,6 +9,16 @@ export function SampleLabReferencePage({identifier}:{identifier:string}){
  const detail=record.reportDetails;
  const related=sampleLabReports.filter(r=>r.lotNumber===record.lotNumber&&r.reportNumber!==record.reportNumber);
  return <PublicPage className="atlas-public-record-page atlas-kas-report-page">
+  <PageStructuredData page={{
+    path: `/records/${encodeURIComponent(record.testIdentifier)}`,
+    name: record.testIdentifier,
+    type: "WebPage",
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Verify a lab report", path: "/verify" },
+      { name: record.testIdentifier, path: `/records/${encodeURIComponent(record.testIdentifier)}` },
+    ],
+  }} />
   <PageHero className="atlas-record-page-hero"><div><p className="atlas-kicker">TEST DIGITAL CARD · ACTUAL SOURCE REPORT</p><h1>{record.testIdentifier}</h1><p>Light Labs report {record.reportNumber} · {detail.assay} · released {date(record.releasedAt)}</p></div><span className="atlas-public-unverified">TEST · approval pending</span></PageHero>
   <section className="atlas-public-record-shell">
    <div className="atlas-kas-test-notice"><strong>Actual report. TEST digital card.</strong><p>This TECRID resolves to a digital card built from the original Light Labs report for Kasandrinos. Light Labs has not approved or signed this TECRID. No production credential or lot qualification has been issued.</p></div>

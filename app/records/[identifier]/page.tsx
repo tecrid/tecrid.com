@@ -9,6 +9,7 @@ import {
   SAMPLE_TECRID,
   sampleCredentialDocument,
 } from "../../../lib/sample-tecrid";
+import { PageStructuredData } from "../../structured-data";
 
 export const dynamic = "force-dynamic";
 
@@ -74,7 +75,17 @@ export default async function RecordPage({ params }: PageProps) {
 
   return (
     <PublicPage className="atlas-public-record-page">
-
+      <PageStructuredData page={{
+        path: `/records/${encodeURIComponent(credential.identifier)}`,
+        name: credential.identifier,
+        description: `Laboratory evidence record from ${issuer.name}, version ${credential.version}, status ${credential.status}.`,
+        type: "WebPage",
+        crumbs: [
+          { name: "Home", path: "/" },
+          { name: "Verify a lab report", path: "/verify" },
+          { name: credential.identifier, path: `/records/${encodeURIComponent(credential.identifier)}` },
+        ],
+      }} />
       <PageHero className="atlas-record-page-hero">
         <div>
           <p className="atlas-kicker">Public TECRID resolver · TECRID</p>
@@ -157,7 +168,17 @@ function ReservedRecordPage({ reservation }: { reservation: NonNullable<Awaited<
   const expired = reservation.expired;
   return (
     <PublicPage className="atlas-public-record-page atlas-reserved-record-page">
-
+      <PageStructuredData page={{
+        path: `/records/${encodeURIComponent(reservation.tecrid)}`,
+        name: reservation.tecrid,
+        description: "A laboratory reserved this TECRID for report rendering. No analytical credential has been issued yet.",
+        type: "WebPage",
+        crumbs: [
+          { name: "Home", path: "/" },
+          { name: "Verify a lab report", path: "/verify" },
+          { name: reservation.tecrid, path: `/records/${encodeURIComponent(reservation.tecrid)}` },
+        ],
+      }} />
       <PageHero className="atlas-record-page-hero">
         <div>
           <p className="atlas-kicker">Public TECRID resolver · reserved identifier</p>
@@ -188,4 +209,18 @@ function ReservedRecordPage({ reservation }: { reservation: NonNullable<Awaited<
   );
 }
 
-function SampleRecordPage(){return <AtlasSampleRecord document={sampleCredentialDocument()}/>;}
+function SampleRecordPage(){
+  return <>
+    <PageStructuredData page={{
+      path: `/records/${encodeURIComponent(SAMPLE_TECRID)}`,
+      name: "Sample record",
+      description: "A complete fictional laboratory-report TECRID with product, SKU, lot, dates, method, results, source certificate, and provenance.",
+      type: "WebPage",
+      crumbs: [
+        { name: "Home", path: "/" },
+        { name: "Sample record", path: `/records/${encodeURIComponent(SAMPLE_TECRID)}` },
+      ],
+    }} />
+    <AtlasSampleRecord document={sampleCredentialDocument()}/>
+  </>;
+}

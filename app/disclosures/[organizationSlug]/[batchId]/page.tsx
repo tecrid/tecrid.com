@@ -2,6 +2,7 @@ import { PublicPage, PageHero } from "../../../blue-atlas/public-page";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublicDisclosureBatch } from "../../../../lib/disclosures";
+import { PageStructuredData } from "../../../structured-data";
 
 export const dynamic = "force-dynamic";
 type PageProps = { params: Promise<{ organizationSlug: string; batchId: string }> };
@@ -28,7 +29,17 @@ export default async function PublicDisclosurePage({ params }: PageProps) {
 
   return (
     <PublicPage className="atlas-public-disclosure-page">
-
+      <PageStructuredData page={{
+        path: `/disclosures/${encodeURIComponent(record.organization.slug)}/${encodeURIComponent(record.batch.id)}`,
+        name: record.product.name,
+        description: `Published production-aggregate results for ${record.product.name}, ${record.batch.batchCode}.`,
+        type: "WebPage",
+        crumbs: [
+          { name: "Home", path: "/" },
+          { name: record.organization.name, path: `/disclosures/${encodeURIComponent(record.organization.slug)}` },
+          { name: record.product.name, path: `/disclosures/${encodeURIComponent(record.organization.slug)}/${encodeURIComponent(record.batch.id)}` },
+        ],
+      }} />
       <PageHero className="atlas-record-page-hero atlas-disclosure-detail-hero">
         <div><p className="atlas-kicker">Production-aggregate analytical disclosure</p><h1>{record.product.name}</h1><p>{record.organization.name} · {record.product.sku} · batch {record.batch.batchCode}</p></div>
         <span className={record.batch.labConfirmed ? "atlas-public-verified" : "atlas-public-unverified"}><i /> {authority}</span>

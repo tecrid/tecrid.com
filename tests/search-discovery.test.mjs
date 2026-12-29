@@ -1,17 +1,24 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import test from 'node:test';
+import {readFile, readdir} from 'node:fs/promises';
+import test, { after } from 'node:test';
 import {JSDOM} from 'jsdom';
+import {Miniflare} from 'miniflare';
 import worker from '../dist/server/index.js';
 
-const env={DB:null, ASSETS:{fetch:async request=>{
+const mf=new Miniflare({modules:true,script:"export default {fetch(){return new Response('test')}}",compatibilityDate:'2026-05-22',d1Databases:['DB']});
+const env={DB:await mf.getD1Database('DB'), ASSETS:{fetch:async request=>{
  const path=new URL(request.url).pathname;
  if(path!=='/llms.txt')return new Response('Not found',{status:404});
  return new Response(await readFile(new URL('../public/llms.txt',import.meta.url),'utf8'),{headers:{'content-type':'text/plain; charset=utf-8'}});
 }}};
+for(const file of (await readdir(new URL('../drizzle/',import.meta.url))).filter(file=>file.endsWith('.sql')).sort()){
+ for(const sql of (await readFile(new URL('../drizzle/'+file,import.meta.url),'utf8')).split('--> statement-breakpoint').filter(sql=>sql.trim())) await env.DB.prepare(sql).run();
+}
+Object.assign(globalThis.__TECRID_WORKER_TEST_BINDINGS__ ||= {}, { DB: env.DB });
 async function fetchPage(path='/',headers={},method='GET'){
  return worker.fetch(new Request('https://tecrid.com'+path,{method,headers:{accept:'text/html',...headers}}),env,{waitUntil(){},passThroughOnException(){}});
 }
+after(()=>mf.dispose());
 
 test('public guide, robots and existing identity graph describe only linked public pages',async()=>{
  const response=await fetchPage('/llms.txt');assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/^text\/plain/);
@@ -19,6 +26,10 @@ test('public guide, robots and existing identity graph describe only linked publ
  assert.doesNotMatch(guide,/pricing|\bplans?\b|\bprices?\b|partners|[\u2013\u2014]/i);assert.match(guide,/## Citation/);assert.match(guide,/## Contact/);
  const robots=await (await fetchPage('/robots.txt')).text();assert.match(robots,/Allow: \/llms.txt/);
  for(const path of ['/admin/','/api/','/certify/','/confirm/','/dashboard/','/join/success'])assert(robots.includes('Disallow: '+path));
+ for(const bot of ['OAI-SearchBot','PerplexityBot','Claude-SearchBot'])assert.match(robots,new RegExp('User-Agent: '+bot));
+ assert.match(guide,/^# TECRID/m);assert.match(guide,/^> /m);assert.match(guide,/## Specification/);assert.match(guide,/## Public records/);assert.match(guide,/## Learn/);
+ assert.match(guide,/https:\/\/tecrid.com\/standard/);assert.match(guide,/https:\/\/tecrid.com\/learn\/why-earlier-attempts-fell-short/);
+ assert.doesNotMatch(guide,/[\u2013\u2014]/);
  const links=[...guide.matchAll(/\]\((https:\/\/tecrid.com[^)]*)\)/g)].map(m=>m[1]);
  for(const link of links){const r=await fetchPage(new URL(link).pathname);assert.equal(r.status,200,link);const dom=new JSDOM(await r.text());
  assert.equal(dom.window.document.querySelector('link[rel=canonical]')?.href.replace(/\/$/,''),link.replace(/\/$/,''));dom.window.close();}

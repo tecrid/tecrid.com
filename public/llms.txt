@@ -2,17 +2,48 @@
 
 > TECRID provides digital testing records and public verification pages. The public site explains the record standard, verification model and integration contract.
 
+Base URL: https://tecrid.com/
+
 Interpret each record according to its program, issuer, version, current status and authorized scope. A laboratory result is not a product certification. TEST or sandbox examples are distinct from production records. Public verification metadata does not grant access to private reports or results.
 
-## Public documentation
+## Specification
 
-- [Home](https://tecrid.com/): TECRID overview.
+Canonical public pages for the TECRID definition and the published record standard.
+
 - [What is a TECRID?](https://tecrid.com/what-is-a-tecrid): Testing records and their purpose.
 - [The standard](https://tecrid.com/standard): The public record standard.
-- [Verify a record](https://tecrid.com/verify): Public verification entry point.
-- [Developers](https://tecrid.com/developers): Published integration documentation.
+- [Why TECRID exists](https://tecrid.com/why): The documented case for checkable laboratory evidence.
 - [Frequently asked questions](https://tecrid.com/faq): Public questions and answers.
-- [Privacy and data governance](https://tecrid.com/privacy): Confidentiality, disclosure boundaries and privacy contacts.
+
+## Public records
+
+Directory and verification routes for public TECRID records, issuers, and participants.
+
+- [Verify a record](https://tecrid.com/verify): Public verification entry point.
+- [Verified laboratory issuers](https://tecrid.com/issuers): Laboratories with reviewed public issuance authority.
+- [Participants](https://tecrid.com/participants): Organizations that chose to make participation discoverable.
+- [Submit an existing lab report](https://tecrid.com/submit-report): Public path for an existing laboratory report.
+
+## Learn
+
+- [What earlier attempts to verify lab results ran into](https://tecrid.com/learn/why-earlier-attempts-fell-short): Why report verification starts with the issuing laboratory and the report itself.
+
+## Integration
+
+- [Developers](https://tecrid.com/developers): Published integration documentation.
+- [Integrate](https://tecrid.com/integrate): Agent-guided, role-aware setup.
+- [Home](https://tecrid.com/): TECRID overview.
+
+## Organizations
+
+- [For laboratories](https://tecrid.com/for-laboratories): Laboratory issuer path.
+- [Laboratory Go-Time Pack](https://tecrid.com/laboratory-go-time): Same-day laboratory checklist.
+- [Laboratory business case](https://tecrid.com/laboratory-value): Why laboratories join TECRID.
+- [Laboratory pilot](https://tecrid.com/laboratory-pilot): Founding laboratory pilot.
+- [For brands](https://tecrid.com/for-brands): Brand and supplier evidence portfolios.
+- [For certifiers and retailers](https://tecrid.com/for-certifiers-retailers): Structured laboratory evidence for receiving programs.
+- [Join TECRID](https://tecrid.com/join): Start with email and choose a role.
+- [TECRID badge](https://tecrid.com/badge): Link an organization profile.
 
 ## Citation
 
@@ -21,3 +52,5 @@ Cite the public page title, its exact URL and the date accessed. When citing a r
 ## Contact
 
 For privacy requests and confidentiality concerns, use privacy@tecrid.com, as published on the privacy page. Do not email raw laboratory reports or share codes.
+
+- [Privacy and data governance](https://tecrid.com/privacy): Confidentiality, disclosure boundaries and privacy contacts.

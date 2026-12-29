@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Shell, Kicker } from "../../blue-atlas/shared";
+import { learnDescription, learnTitle } from "../../../lib/seo-copy";
 import "./article.css";
 
 const canonicalUrl = "https://tecrid.com/learn/why-earlier-attempts-fell-short";
-const title = "What earlier attempts to verify lab results ran into, and what TECRID does differently";
-const description = "What earlier lab report verification and blockchain projects ran into, and how TECRID connects reports to verified laboratories with signatures and fingerprints.";
+const headline = "What earlier attempts to verify lab results ran into, and what TECRID does differently";
+const title = learnTitle("Why earlier lab verification fell short");
+const description = learnDescription("What earlier lab report verification projects ran into, and how TECRID connects reports to verified laboratories.");
 
 export const metadata: Metadata = {
   title,
@@ -20,7 +22,7 @@ const article = {
   "@context": "https://schema.org",
   "@type": "Article",
   "@id": `${canonicalUrl}#article`,
-  headline: title,
+  headline,
   description,
   url: canonicalUrl,
   mainEntityOfPage: canonicalUrl,
@@ -36,7 +38,7 @@ export default function EarlierAttemptsPage() {
     <article className="atlas-article" aria-labelledby="article-title">
       <header className="atlas-article-header">
         <Kicker>Learn / Report verification</Kicker>
-        <h1 id="article-title">{title}</h1>
+        <h1 id="article-title">{headline}</h1>
         <p className="atlas-article-byline">By <a href="https://contaminantstandards.com" rel="author">Institute of Contaminant Standards</a></p>
       </header>
       <div className="atlas-article-copy">
