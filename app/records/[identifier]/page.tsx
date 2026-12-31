@@ -162,20 +162,21 @@ function ReservedRecordPage({ reservation }: { reservation: NonNullable<Awaited<
         <div>
           <p className="atlas-kicker">Public TECRID resolver · reserved identifier</p>
           <h1>{reservation.tecrid}</h1>
-          <p>Reserved {new Date(reservation.reservedAt).toLocaleString("en", { dateStyle: "long", timeStyle: "short", timeZone: "UTC" })} UTC</p>
+          <p>{reservation.reservedAt ? "Reserved " + new Date(reservation.reservedAt).toLocaleString("en", { dateStyle: "long", timeStyle: "short", timeZone: "UTC" }) + " UTC" : "Reserved identifier, not yet signed"}</p>
         </div>
-        <span className="atlas-public-unverified"><i /> {expired ? "Reservation expired" : "Reserved · not issued"}</span>
+        <span className="atlas-public-unverified"><i /> {expired ? "Reservation expired" : ("pendingLabel" in reservation && reservation.pendingLabel ? reservation.pendingLabel : "Reserved · not issued")}</span>
       </PageHero>
       <section className="atlas-sample-explainer atlas-reserved-explainer">
         <div><p className="atlas-kicker">Report rendering state</p><h2>The laboratory has the identifier. TECRID does not have signed findings yet.</h2></div>
         <p>This state lets a LIMS print the TECRID and resolver link on the final report before the laboratory fingerprints and signs that finished PDF. Until finalization, this page proves only that the identifier was reserved by the named verified laboratory account.</p>
       </section>
       <section className="atlas-public-record-shell">
-        <div className="atlas-record-integrity-bar atlas-status-bar-draft"><span><i /> No analytical credential or issuer signature has been accepted</span><span>Status: {expired ? "expired" : reservation.status}</span></div>
+        <div className="atlas-record-integrity-bar atlas-status-bar-draft"><span><i /> No analytical credential or issuer signature has been accepted</span><span>Status: {expired ? "expired" : ("pendingLabel" in reservation && reservation.pendingLabel ? reservation.pendingLabel : reservation.status)}</span></div>
         <div className="atlas-public-record-summary">
           <article><span>Reserved by</span><strong><a href={`/issuers/${encodeURIComponent(reservation.laboratory.code)}`}>{reservation.laboratory.name}</a></strong><small>{reservation.laboratory.code} · {reservation.laboratory.status.replaceAll("_", " ")}</small></article>
           <article><span>Production authority</span><strong>Not yet established</strong><small>Final PDF fingerprint and laboratory signature pending</small></article>
-          <article><span>Reservation expires</span><strong>{new Date(reservation.expiresAt).toLocaleDateString("en", { dateStyle: "long", timeZone: "UTC" })}</strong><small>A new TECRID is required after expiry</small></article>
+          {"lotCode" in reservation && reservation.lotCode ? <article><span>Lot</span><strong>{reservation.lotCode}</strong><small>SKU {reservation.productSku} · Light Labs Order #{reservation.laboratoryReportNumber}</small></article> : null}
+          {reservation.expiresAt ? <article><span>Reservation expires</span><strong>{new Date(reservation.expiresAt).toLocaleDateString("en", { dateStyle: "long", timeZone: "UTC" })}</strong><small>A new TECRID is required after expiry</small></article> : null}
         </div>
       </section>
       <section className="atlas-record-boundary">
