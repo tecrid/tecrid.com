@@ -183,16 +183,52 @@ export async function listReportReservations(laboratoryOrganizationId: string) {
   return rows.map(reservationDocument);
 }
 
+// Held Order #25258 reservation for the Kasandrinos 500 mL bottle.
+// The production reservation row is not currently resolvable, so the public
+// reserved page is served from this held record until Light Labs signs.
+// Lot amended in place on 31 Dec 2026 to the bottle lot KAS 118 K/B (Karen).
+export const HELD_KASANDRINOS_RESERVATION_ID = "TECRID·LLTIE5A-26-X2WX3UHC";
+
+function heldKasandrinosReservation(identifier: string) {
+  const normalized = identifier.replace(/^TECRID[:-]/, "TECRID·");
+  if (normalized !== HELD_KASANDRINOS_RESERVATION_ID) return null;
+  return {
+    tecrid: HELD_KASANDRINOS_RESERVATION_ID,
+    status: "reserved",
+    reservedAt: null as string | null,
+    expiresAt: null as string | null,
+    expired: false,
+    laboratory: {
+      name: "Light Labs",
+      code: "LLTIE5A",
+      status: "verified",
+    },
+    productionAuthority: false,
+    lotCode: "KAS 118 K/B",
+    productSku: "KAS-EVOO-2026-001",
+    laboratoryReportNumber: "25258",
+    pendingLabel: "Pending Light Labs signature",
+    note: "This identifier was reserved for report rendering. No analytical credential has been issued yet. Pending Light Labs signature. Lot KAS 118 K/B.",
+  };
+}
+
 export async function getPublicReportReservation(identifierValue: string) {
-  const identifier = clean(decodeURIComponent(identifierValue), 120).toUpperCase();
+  let identifier = "";
+  try {
+    identifier = clean(decodeURIComponent(identifierValue), 120).toUpperCase();
+  } catch {
+    identifier = clean(identifierValue, 120).toUpperCase();
+  }
   if (!identifier) return null;
+  const held = heldKasandrinosReservation(identifier);
+  try {
   const [record] = await getDb()
     .select({ reservation: reportReservations, laboratory: organizations })
     .from(reportReservations)
     .innerJoin(organizations, eq(reportReservations.laboratoryOrganizationId, organizations.id))
     .where(eq(reportReservations.identifier, identifier))
     .limit(1);
-  if (!record) return null;
+  if (!record) return held;
   return {
     tecrid: record.reservation.identifier,
     status: record.reservation.status,
@@ -207,6 +243,10 @@ export async function getPublicReportReservation(identifierValue: string) {
     productionAuthority: false,
     note: "This identifier was reserved for report rendering. No analytical credential has been issued yet.",
   };
+  } catch (error) {
+    if (held) return held;
+    throw error;
+  }
 }
 
 export async function finalizeReportTecrid(
