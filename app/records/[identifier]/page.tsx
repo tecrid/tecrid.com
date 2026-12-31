@@ -154,6 +154,24 @@ export default async function RecordPage({ params }: PageProps) {
 }
 
 function ReservedRecordPage({ reservation }: { reservation: NonNullable<Awaited<ReturnType<typeof import("../../../lib/report-issuance").getPublicReportReservation>>> }) {
+  if (reservation.status === "pending_signature") {
+    return (
+      <PublicPage className="atlas-public-record-page atlas-reserved-record-page">
+        <PageHero className="atlas-record-page-hero">
+          <div>
+            <p className="atlas-kicker">{reservation.laboratory.name} · Report {reservation.reportNumber}</p>
+            <h1>{reservation.tecrid}</h1>
+            <p>Reserved identifier</p>
+          </div>
+          <span className="atlas-public-unverified"><i /> Pending laboratory signature</span>
+        </PageHero>
+        <section className="atlas-record-boundary">
+          <h2>Awaiting {reservation.laboratory.name} signature</h2>
+          <p>TECRID has reserved this number for report {reservation.reportNumber}. The laboratory has yet to sign the report. This reservation establishes no findings or product certification.</p>
+        </section>
+      </PublicPage>
+    );
+  }
   const expired = reservation.expired;
   return (
     <PublicPage className="atlas-public-record-page atlas-reserved-record-page">
