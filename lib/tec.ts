@@ -2304,7 +2304,9 @@ export async function processStripeEvent(event: {
     const clientReferenceId = normalizeText(object.client_reference_id, 180) || null;
     const paymentStatus = normalizeText(object.payment_status, 32).toLowerCase();
     const paymentConfirmed =
-      paymentStatus === "paid" || event.type === "checkout.session.async_payment_succeeded";
+      paymentStatus === "paid" ||
+      paymentStatus === "no_payment_required" ||
+      event.type === "checkout.session.async_payment_succeeded";
     const [referencedOrganization] = clientReferenceId && customerEmail
       ? await db
           .select()
