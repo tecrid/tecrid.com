@@ -1,3 +1,4 @@
+import historicalReports from "./historical-report-reservations.json";
 import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "../db";
 import {
@@ -228,7 +229,18 @@ export async function getPublicReportReservation(identifierValue: string) {
     .innerJoin(organizations, eq(reportReservations.laboratoryOrganizationId, organizations.id))
     .where(eq(reportReservations.identifier, identifier))
     .limit(1);
-  if (!record) return held;
+  if (!record) {
+    const report = historicalReports.find(item => item.tecrid === identifier);
+    if (!report) return held;
+    return {
+      tecrid: report.tecrid,
+      status: "pending_signature" as const,
+      reportNumber: report.reportNumber,
+      laboratory: { name: report.laboratoryName, code: report.issuerCode, status: "pending" },
+      productionAuthority: false,
+      note: "Historical report identifier reserved. Laboratory signature pending.",
+    };
+  }
   return {
     tecrid: record.reservation.identifier,
     status: record.reservation.status,
